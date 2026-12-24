@@ -53,5 +53,7 @@ final class ServerboundRegisterAudioContentPacket extends DataPacket implements 
 		}
 	}
 
-	public function handle(PacketHandlerInterface $handler) : bool{ return false; }
+	public function handle(PacketHandlerInterface $handler) : bool{
+		return method_exists($handler, "handleServerboundRegisterAudioContent") ? (bool) call_user_func([$handler, "handleServerboundRegisterAudioContent"], $this) : false;
+	}
 }
