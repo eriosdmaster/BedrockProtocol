@@ -41,5 +41,7 @@ final class ServerboundStonecutterSetRecipePacket extends DataPacket implements 
 		VarInt::writeSignedInt($out, $this->recipeIndex);
 	}
 
-	public function handle(PacketHandlerInterface $handler) : bool{ return false; }
+	public function handle(PacketHandlerInterface $handler) : bool{
+		return method_exists($handler, "handleServerboundStonecutterSetRecipe") ? (bool) call_user_func([$handler, "handleServerboundStonecutterSetRecipe"], $this) : false;
+	}
 }
