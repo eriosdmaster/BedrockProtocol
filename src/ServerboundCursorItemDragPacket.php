@@ -26,7 +26,7 @@ final class ServerboundCursorItemDragPacket extends DataPacket implements Server
 
 	public static function create(int $state) : self{
 		if($state !== self::STATE_START && $state !== self::STATE_STOP){
-			throw new \\InvalidArgumentException("Invalid cursor drag state: $state");
+			throw new \InvalidArgumentException("Invalid cursor drag state: $state");
 		}
 		$result = new self;
 		$result->state = $state;
