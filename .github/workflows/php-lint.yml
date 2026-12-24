@@ -1,0 +1,31 @@
+name: PHP syntax and Composer validation
+
+on:
+  push:
+    branches:
+      - bedrock-1.26.70
+  pull_request:
+    branches:
+      - bedrock-1.26.70
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+          tools: composer:v2
+      - name: Validate Composer metadata
+        run: composer validate --no-check-publish
+      - name: Lint all PHP sources and tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          find src tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
