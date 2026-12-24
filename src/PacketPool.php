@@ -262,6 +262,7 @@ class PacketPool{
 		$this->registerPacket(new ClientboundUpdateSoundDataPacket());
 		$this->registerPacket(new SendPartyDestinationCookiePacket());
 		$this->registerPacket(new PartyDestinationCookieResponsePacket());
+		$this->registerPacket(new ClientboundPlayAudioContentPacket());
 		$this->registerPacket(new ServerboundRequestOnlineMusicPlaybackPacket());
 		$this->registerPacket(new ChatPacket());
 		$this->registerPacket(new ClientboundOnlineMusicPlaybackResponsePacket());
