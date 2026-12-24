@@ -28,4 +28,5 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          echo "Linting the complete protocol source and test tree"
           find src tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
