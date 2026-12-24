@@ -18,6 +18,7 @@ use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
+use pocketmine\network\mcpe\protocol\PacketDecodeException;
 use pocketmine\network\mcpe\protocol\types\AudioContentPlaybackType;
 
 final class ClientboundPlayAudioContentPacket extends DataPacket implements ClientboundPacket{
@@ -33,6 +34,9 @@ final class ClientboundPlayAudioContentPacket extends DataPacket implements Clie
 	public PlaySoundPacket $playSound;
 
 	public static function create(string $sharedMetadata, string $playbackContent, int $playbackType, PlaySoundPacket $playSound) : self{
+		if($playbackType < self::PLAYBACK_TYPE_MUSIC || $playbackType > self::PLAYBACK_TYPE_CONCURRENT_MUSIC){
+			throw new \\InvalidArgumentException("Invalid audio playback type: $playbackType");
+		}
 		$result = new self;
 		$result->sharedMetadata = $sharedMetadata;
 		$result->playbackContent = $playbackContent;
@@ -45,6 +49,9 @@ final class ClientboundPlayAudioContentPacket extends DataPacket implements Clie
 		$this->sharedMetadata = CommonTypes::getString($in);
 		$this->playbackContent = CommonTypes::getString($in);
 		$this->playbackType = Byte::readUnsigned($in);
+		if($this->playbackType > self::PLAYBACK_TYPE_CONCURRENT_MUSIC){
+			throw new PacketDecodeException("Invalid audio playback type: " . $this->playbackType);
+		}
 		$this->playSound = PlaySoundPacket::readPayload($in);
 	}
 
