@@ -20,6 +20,7 @@ use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 use pocketmine\network\mcpe\protocol\types\CompressionAlgorithm;
+use pocketmine\network\mcpe\protocol\types\SctpRecoveryProfile;
 
 /**
  * This is the first packet sent by the server in a game session, in response to a network settings request (only if
@@ -39,9 +40,9 @@ class NetworkSettingsPacket extends DataPacket implements ClientboundPacket{
 	private float $clientThrottleScalar;
 	private int $sctpRecoveryProfile = 0;
 
-	public const SCTP_RECOVERY_PROFILE_DEFAULT = 0;
-	public const SCTP_RECOVERY_PROFILE_FAST = 1;
-	public const SCTP_RECOVERY_PROFILE_BALANCED = 2;
+	public const SCTP_RECOVERY_PROFILE_DEFAULT = SctpRecoveryProfile::DEFAULT;
+	public const SCTP_RECOVERY_PROFILE_FAST = SctpRecoveryProfile::FAST;
+	public const SCTP_RECOVERY_PROFILE_BALANCED = SctpRecoveryProfile::BALANCED;
 
 	/**
 	 * @generate-create-func
