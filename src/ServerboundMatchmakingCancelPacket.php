@@ -16,6 +16,8 @@ namespace pocketmine\network\mcpe\protocol;
 
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
+use function call_user_func;
+use function method_exists;
 
 final class ServerboundMatchmakingCancelPacket extends DataPacket implements ServerboundPacket{
 	public const NETWORK_ID = ProtocolInfo::SERVERBOUND_MATCHMAKING_CANCEL_PACKET;

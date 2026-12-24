@@ -1,45 +1,55 @@
 <?php
 
+/*
+ * This file is part of BedrockProtocol.
+ * Copyright (C) 2014-2022 PocketMine Team <https://github.com/pmmp/BedrockProtocol>
+ *
+ * BedrockProtocol is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Lesser General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
 declare(strict_types=1);
 
 namespace phpunit;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
-use pocketmine\network\mcpe\protocol\PacketPool;
-use pocketmine\network\mcpe\protocol\ProtocolInfo;
-use pocketmine\network\mcpe\protocol\ServerboundRequestOnlineMusicPlaybackPacket;
-use pocketmine\network\mcpe\protocol\ClientboundOnlineMusicPlaybackResponsePacket;
-use pocketmine\network\mcpe\protocol\ClientboundMusicPlaybackFailurePacket;
-use pocketmine\network\mcpe\protocol\PlayerToggleArmorVisibilityRequestPacket;
-use pocketmine\network\mcpe\protocol\VirtualContainerClosePacket;
-use pocketmine\network\mcpe\protocol\VirtualContainerOpenPacket;
 use pocketmine\network\mcpe\protocol\ChatPacket;
-use pocketmine\network\mcpe\protocol\ClientboundPlayAudioContentPacket;
 use pocketmine\network\mcpe\protocol\ClientboundMatchmakingStatePacket;
-use pocketmine\network\mcpe\protocol\ServerboundStonecutterSetRecipePacket;
+use pocketmine\network\mcpe\protocol\ClientboundMusicPlaybackFailurePacket;
+use pocketmine\network\mcpe\protocol\ClientboundOnlineMusicPlaybackResponsePacket;
+use pocketmine\network\mcpe\protocol\ClientboundPlayAudioContentPacket;
 use pocketmine\network\mcpe\protocol\ClientboundStonecutterSetRecipePacket;
-use pocketmine\network\mcpe\protocol\ServerboundMatchmakingCancelPacket;
-use pocketmine\network\mcpe\protocol\SetPassengerOfBlockPacket;
+use pocketmine\network\mcpe\protocol\NetworkSettingsPacket;
+use pocketmine\network\mcpe\protocol\PacketPool;
+use pocketmine\network\mcpe\protocol\PlayerToggleArmorVisibilityRequestPacket;
+use pocketmine\network\mcpe\protocol\ProtocolInfo;
 use pocketmine\network\mcpe\protocol\ServerboundCursorItemDragPacket;
+use pocketmine\network\mcpe\protocol\ServerboundMatchmakingCancelPacket;
 use pocketmine\network\mcpe\protocol\ServerboundRegisterAudioContentPacket;
-use pocketmine\network\mcpe\protocol\types\InputMode;
-use pocketmine\network\mcpe\protocol\types\BuildPlatform;
-use pocketmine\network\mcpe\protocol\types\GameMode;
-use pocketmine\network\mcpe\protocol\types\MolangVersion;
-use pocketmine\network\mcpe\protocol\types\DisconnectFailReason;
+use pocketmine\network\mcpe\protocol\ServerboundRequestOnlineMusicPlaybackPacket;
+use pocketmine\network\mcpe\protocol\ServerboundStonecutterSetRecipePacket;
+use pocketmine\network\mcpe\protocol\SetPassengerOfBlockPacket;
 use pocketmine\network\mcpe\protocol\types\AudioContentPlaybackType;
-use pocketmine\network\mcpe\protocol\types\EditorPackType;
-use pocketmine\network\mcpe\protocol\types\SctpRecoveryProfile;
-use pocketmine\network\mcpe\protocol\types\StringAttributeOperation;
+use pocketmine\network\mcpe\protocol\types\BuildPlatform;
 use pocketmine\network\mcpe\protocol\types\command\CurrentCmdVersion as CommandCurrentCmdVersion;
+use pocketmine\network\mcpe\protocol\types\DisconnectFailReason;
+use pocketmine\network\mcpe\protocol\types\EditorPackType;
+use pocketmine\network\mcpe\protocol\types\GameMode;
+use pocketmine\network\mcpe\protocol\types\InputMode;
 use pocketmine\network\mcpe\protocol\types\inventory\ContainerType;
+use pocketmine\network\mcpe\protocol\types\inventory\ContainerUIIds;
 use pocketmine\network\mcpe\protocol\types\inventory\CreativeItemCategory;
+use pocketmine\network\mcpe\protocol\types\inventory\stackrequest\ItemStackRequestActionType;
+use pocketmine\network\mcpe\protocol\types\MolangVersion;
 use pocketmine\network\mcpe\protocol\types\PlayerAction;
 use pocketmine\network\mcpe\protocol\types\PlayerAuthInputFlags;
-use pocketmine\network\mcpe\protocol\types\inventory\ContainerUIIds;
-use pocketmine\network\mcpe\protocol\types\inventory\stackrequest\ItemStackRequestActionType;
-use pocketmine\network\mcpe\protocol\NetworkSettingsPacket;
+use pocketmine\network\mcpe\protocol\types\SctpRecoveryProfile;
+use pocketmine\network\mcpe\protocol\types\StringAttributeOperation;
+use pocketmine\network\mcpe\protocol\VirtualContainerClosePacket;
+use pocketmine\network\mcpe\protocol\VirtualContainerOpenPacket;
 
 final class Bedrock12670ProtocolTest extends TestCase{
 

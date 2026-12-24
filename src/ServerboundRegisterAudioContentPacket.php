@@ -18,7 +18,9 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\VarInt;
 use pocketmine\network\mcpe\protocol\types\AudioContentRegistrationEntry;
+use function call_user_func;
 use function count;
+use function method_exists;
 
 final class ServerboundRegisterAudioContentPacket extends DataPacket implements ServerboundPacket{
 	public const NETWORK_ID = ProtocolInfo::SERVERBOUND_REGISTER_AUDIO_CONTENT_PACKET;

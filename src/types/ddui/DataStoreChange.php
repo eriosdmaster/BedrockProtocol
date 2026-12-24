@@ -27,7 +27,9 @@ use pocketmine\network\mcpe\protocol\types\ddui\update\DoubleDataStoreUpdateValu
 use pocketmine\network\mcpe\protocol\types\ddui\update\StringDataStoreUpdateValue;
 use pocketmine\network\mcpe\protocol\types\GetTypeIdFromConstTrait;
 
-/** @see ClientboundDataStorePacket */
+/**
+ * @see ClientboundDataStorePacket
+ */
 final class DataStoreChange implements DataStoreOperation{
 	use GetTypeIdFromConstTrait;
 

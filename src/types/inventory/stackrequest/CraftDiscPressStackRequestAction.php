@@ -20,7 +20,9 @@ use pmmp\encoding\ByteBufferWriter;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 use pocketmine\network\mcpe\protocol\types\GetTypeIdFromConstTrait;
 
-/** Craft a music disc using the disc press block. */
+/**
+ * Craft a music disc using the disc press block.
+ */
 final class CraftDiscPressStackRequestAction extends ItemStackRequestAction{
 	use GetTypeIdFromConstTrait;
 

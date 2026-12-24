@@ -19,7 +19,9 @@ use pmmp\encoding\ByteBufferWriter;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 use pocketmine\network\mcpe\protocol\types\GetTypeIdFromConstTrait;
 
-/** @see ClientboundDataStorePacket */
+/**
+ * @see ClientboundDataStorePacket
+ */
 final class DataStoreRemoval implements DataStoreOperation{
 	use GetTypeIdFromConstTrait;
 

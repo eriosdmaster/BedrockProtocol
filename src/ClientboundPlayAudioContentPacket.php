@@ -18,7 +18,6 @@ use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
-use pocketmine\network\mcpe\protocol\PacketDecodeException;
 use pocketmine\network\mcpe\protocol\types\AudioContentPlaybackType;
 
 final class ClientboundPlayAudioContentPacket extends DataPacket implements ClientboundPacket{

@@ -21,6 +21,7 @@ use pmmp\encoding\LE;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 use pocketmine\network\mcpe\protocol\types\CompressionAlgorithm;
 use pocketmine\network\mcpe\protocol\types\SctpRecoveryProfile;
+use function in_array;
 
 /**
  * This is the first packet sent by the server in a game session, in response to a network settings request (only if
