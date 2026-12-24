@@ -647,7 +647,7 @@ final class CommonTypes{
 		};
 		$result->uuid = self::getUUID($in);
 		$result->requestId = self::getString($in);
-		$result->playerActorUniqueId = LE::readSignedLong($in);
+		$result->playerActorUniqueId = self::getActorUniqueId($in);
 
 		return $result;
 	}
@@ -675,7 +675,7 @@ final class CommonTypes{
 		Byte::writeUnsigned($out, $typeId);
 		self::putUUID($out, $data->uuid);
 		self::putString($out, $data->requestId);
-		LE::writeSignedLong($out, $data->playerActorUniqueId);
+		self::putActorUniqueId($out, $data->playerActorUniqueId);
 	}
 
 	/** @throws DataDecodeException */
