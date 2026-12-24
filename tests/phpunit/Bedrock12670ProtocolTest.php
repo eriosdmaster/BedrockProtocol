@@ -14,6 +14,7 @@ use pocketmine\network\mcpe\protocol\PlayerToggleArmorVisibilityRequestPacket;
 use pocketmine\network\mcpe\protocol\VirtualContainerClosePacket;
 use pocketmine\network\mcpe\protocol\VirtualContainerOpenPacket;
 use pocketmine\network\mcpe\protocol\ChatPacket;
+use pocketmine\network\mcpe\protocol\NetworkSettingsPacket;
 
 final class Bedrock12670ProtocolTest extends TestCase{
 
@@ -28,6 +29,14 @@ final class Bedrock12670ProtocolTest extends TestCase{
 		self::assertSame(0x16d, ProtocolInfo::CLIENTBOUND_MUSIC_PLAYBACK_FAILURE_PACKET);
 		self::assertSame(0x16e, ProtocolInfo::VIRTUAL_CONTAINER_OPEN_PACKET);
 		self::assertSame(0x16f, ProtocolInfo::VIRTUAL_CONTAINER_CLOSE_PACKET);
+	}
+
+	public function testNetworkSettingsSctpRecoveryProfileDefaultsAndValidation() : void{
+		$packet = NetworkSettingsPacket::create(256, NetworkSettingsPacket::COMPRESS_EVERYTHING, false, 0, 0.0);
+		self::assertSame(NetworkSettingsPacket::SCTP_RECOVERY_PROFILE_DEFAULT, $packet->getSctpRecoveryProfile());
+
+		$this->expectException(\\InvalidArgumentException::class);
+		NetworkSettingsPacket::create(256, NetworkSettingsPacket::COMPRESS_EVERYTHING, false, 0, 0.0, 3);
 	}
 
 	public function testRemovedVolumeEntityPacketsAreNotRegistered() : void{
