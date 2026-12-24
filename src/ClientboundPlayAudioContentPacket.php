@@ -35,7 +35,7 @@ final class ClientboundPlayAudioContentPacket extends DataPacket implements Clie
 
 	public static function create(string $sharedMetadata, string $playbackContent, int $playbackType, PlaySoundPacket $playSound) : self{
 		if($playbackType < self::PLAYBACK_TYPE_MUSIC || $playbackType > self::PLAYBACK_TYPE_CONCURRENT_MUSIC){
-			throw new \\InvalidArgumentException("Invalid audio playback type: $playbackType");
+			throw new \InvalidArgumentException("Invalid audio playback type: $playbackType");
 		}
 		$result = new self;
 		$result->sharedMetadata = $sharedMetadata;
