@@ -625,7 +625,26 @@ final class CommonTypes{
 	public static function getCommandOriginData(ByteBufferReader $in) : CommandOriginData{
 		$result = new CommandOriginData();
 
-		$result->type = CommonTypes::getString($in);
+		$typeId = Byte::readUnsigned($in);
+		$result->type = match($typeId){
+			CommandOriginData::ORIGIN_PLAYER_ID => CommandOriginData::ORIGIN_PLAYER,
+			CommandOriginData::ORIGIN_BLOCK_ID => CommandOriginData::ORIGIN_BLOCK,
+			CommandOriginData::ORIGIN_MINECART_BLOCK_ID => CommandOriginData::ORIGIN_MINECART_BLOCK,
+			CommandOriginData::ORIGIN_DEV_CONSOLE_ID => CommandOriginData::ORIGIN_DEV_CONSOLE,
+			CommandOriginData::ORIGIN_TEST_ID => CommandOriginData::ORIGIN_TEST,
+			CommandOriginData::ORIGIN_AUTOMATION_PLAYER_ID => CommandOriginData::ORIGIN_AUTOMATION_PLAYER,
+			CommandOriginData::ORIGIN_CLIENT_AUTOMATION_ID => CommandOriginData::ORIGIN_CLIENT_AUTOMATION,
+			CommandOriginData::ORIGIN_DEDICATED_SERVER_ID => CommandOriginData::ORIGIN_DEDICATED_SERVER,
+			CommandOriginData::ORIGIN_ENTITY_ID => CommandOriginData::ORIGIN_ENTITY,
+			CommandOriginData::ORIGIN_VIRTUAL_ID => CommandOriginData::ORIGIN_VIRTUAL,
+			CommandOriginData::ORIGIN_GAME_ARGUMENT_ID => CommandOriginData::ORIGIN_GAME_ARGUMENT,
+			CommandOriginData::ORIGIN_ENTITY_SERVER_ID => CommandOriginData::ORIGIN_ENTITY_SERVER,
+			CommandOriginData::ORIGIN_PRECOMPILED_ID => CommandOriginData::ORIGIN_PRECOMPILED,
+			CommandOriginData::ORIGIN_GAME_DIRECTOR_ENTITY_SERVER_ID => CommandOriginData::ORIGIN_GAME_DIRECTOR_ENTITY_SERVER,
+			CommandOriginData::ORIGIN_SCRIPTING_ID => CommandOriginData::ORIGIN_SCRIPTING,
+			CommandOriginData::ORIGIN_EXECUTE_CONTEXT_ID => CommandOriginData::ORIGIN_EXECUTE_CONTEXT,
+			default => throw new PacketDecodeException("Unknown command origin type $typeId")
+		};
 		$result->uuid = self::getUUID($in);
 		$result->requestId = self::getString($in);
 		$result->playerActorUniqueId = LE::readSignedLong($in);
@@ -634,7 +653,26 @@ final class CommonTypes{
 	}
 
 	public static function putCommandOriginData(ByteBufferWriter $out, CommandOriginData $data) : void{
-		self::putString($out, $data->type);
+		$typeId = match($data->type){
+			CommandOriginData::ORIGIN_PLAYER => CommandOriginData::ORIGIN_PLAYER_ID,
+			CommandOriginData::ORIGIN_BLOCK => CommandOriginData::ORIGIN_BLOCK_ID,
+			CommandOriginData::ORIGIN_MINECART_BLOCK => CommandOriginData::ORIGIN_MINECART_BLOCK_ID,
+			CommandOriginData::ORIGIN_DEV_CONSOLE => CommandOriginData::ORIGIN_DEV_CONSOLE_ID,
+			CommandOriginData::ORIGIN_TEST => CommandOriginData::ORIGIN_TEST_ID,
+			CommandOriginData::ORIGIN_AUTOMATION_PLAYER => CommandOriginData::ORIGIN_AUTOMATION_PLAYER_ID,
+			CommandOriginData::ORIGIN_CLIENT_AUTOMATION => CommandOriginData::ORIGIN_CLIENT_AUTOMATION_ID,
+			CommandOriginData::ORIGIN_DEDICATED_SERVER => CommandOriginData::ORIGIN_DEDICATED_SERVER_ID,
+			CommandOriginData::ORIGIN_ENTITY => CommandOriginData::ORIGIN_ENTITY_ID,
+			CommandOriginData::ORIGIN_VIRTUAL => CommandOriginData::ORIGIN_VIRTUAL_ID,
+			CommandOriginData::ORIGIN_GAME_ARGUMENT => CommandOriginData::ORIGIN_GAME_ARGUMENT_ID,
+			CommandOriginData::ORIGIN_ENTITY_SERVER => CommandOriginData::ORIGIN_ENTITY_SERVER_ID,
+			CommandOriginData::ORIGIN_PRECOMPILED => CommandOriginData::ORIGIN_PRECOMPILED_ID,
+			CommandOriginData::ORIGIN_GAME_DIRECTOR_ENTITY_SERVER => CommandOriginData::ORIGIN_GAME_DIRECTOR_ENTITY_SERVER_ID,
+			CommandOriginData::ORIGIN_SCRIPTING => CommandOriginData::ORIGIN_SCRIPTING_ID,
+			CommandOriginData::ORIGIN_EXECUTE_CONTEXT => CommandOriginData::ORIGIN_EXECUTE_CONTEXT_ID,
+			default => throw new \\InvalidArgumentException("Unknown command origin type: " . $data->type)
+		};
+		Byte::writeUnsigned($out, $typeId);
 		self::putUUID($out, $data->uuid);
 		self::putString($out, $data->requestId);
 		LE::writeSignedLong($out, $data->playerActorUniqueId);
