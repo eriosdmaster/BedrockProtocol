@@ -22,8 +22,17 @@ jobs:
           php-version: "8.2"
           coverage: none
           tools: composer:v2
-      - name: Validate Composer metadata
-        run: composer validate --no-check-publish
+      - name: Resolve dependencies and validate Composer metadata
+        run: |
+          composer update --no-interaction --prefer-dist
+          composer validate --no-check-publish
+      - name: Run PHPUnit tests
+        run: ./vendor/bin/phpunit --bootstrap vendor/autoload.php --fail-on-warning tests/phpunit
+      - name: Verify generated create methods
+        run: |
+          php tools/generate-create-static-methods.php
+          php-cs-fixer fix
+          git diff --quiet
       - name: Lint all PHP sources and tests
         shell: bash
         run: |
