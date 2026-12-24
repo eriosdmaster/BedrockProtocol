@@ -19,13 +19,13 @@ use pmmp\encoding\ByteBufferWriter;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 
 final class ManagedChatJoinInfo{
-	public function __construct(public bool $enabled = false){}
+	public function __construct(public ?bool $enabled = null){}
 
 	public static function read(ByteBufferReader $in) : self{
-		return new self(CommonTypes::getBool($in));
+		return new self(CommonTypes::readOptional($in, CommonTypes::getBool(...)));
 	}
 
 	public function write(ByteBufferWriter $out) : void{
-		CommonTypes::putBool($out, $this->enabled);
+		CommonTypes::writeOptional($out, $this->enabled, CommonTypes::putBool(...));
 	}
 }
