@@ -21,34 +21,34 @@ use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 
 final class TransferPlayerUIOptions{
 	public function __construct(
-		public string $titleText = "",
-		public string $bodyText = "",
-		public bool $titleVisible = false,
-		public bool $bodyVisible = false,
-		public string $cancelButtonText = "",
-		public bool $cancelButtonVisible = false,
-		public float $cancelButtonDelaySeconds = 0.0
+		public ?string $titleText = null,
+		public ?string $bodyText = null,
+		public ?bool $titleVisible = null,
+		public ?bool $bodyVisible = null,
+		public ?string $cancelButtonText = null,
+		public ?bool $cancelButtonVisible = null,
+		public ?float $cancelButtonDelaySeconds = null
 	){}
 
 	public static function read(ByteBufferReader $in) : self{
 		return new self(
-			CommonTypes::getString($in),
-			CommonTypes::getString($in),
-			CommonTypes::getBool($in),
-			CommonTypes::getBool($in),
-			CommonTypes::getString($in),
-			CommonTypes::getBool($in),
-			LE::readFloat($in)
+			CommonTypes::readOptional($in, CommonTypes::getString(...)),
+			CommonTypes::readOptional($in, CommonTypes::getString(...)),
+			CommonTypes::readOptional($in, CommonTypes::getBool(...)),
+			CommonTypes::readOptional($in, CommonTypes::getBool(...)),
+			CommonTypes::readOptional($in, CommonTypes::getString(...)),
+			CommonTypes::readOptional($in, CommonTypes::getBool(...)),
+			CommonTypes::readOptional($in, LE::readFloat(...))
 		);
 	}
 
 	public function write(ByteBufferWriter $out) : void{
-		CommonTypes::putString($out, $this->titleText);
-		CommonTypes::putString($out, $this->bodyText);
-		CommonTypes::putBool($out, $this->titleVisible);
-		CommonTypes::putBool($out, $this->bodyVisible);
-		CommonTypes::putString($out, $this->cancelButtonText);
-		CommonTypes::putBool($out, $this->cancelButtonVisible);
-		LE::writeFloat($out, $this->cancelButtonDelaySeconds);
+		CommonTypes::writeOptional($out, $this->titleText, CommonTypes::putString(...));
+		CommonTypes::writeOptional($out, $this->bodyText, CommonTypes::putString(...));
+		CommonTypes::writeOptional($out, $this->titleVisible, CommonTypes::putBool(...));
+		CommonTypes::writeOptional($out, $this->bodyVisible, CommonTypes::putBool(...));
+		CommonTypes::writeOptional($out, $this->cancelButtonText, CommonTypes::putString(...));
+		CommonTypes::writeOptional($out, $this->cancelButtonVisible, CommonTypes::putBool(...));
+		CommonTypes::writeOptional($out, $this->cancelButtonDelaySeconds, LE::writeFloat(...));
 	}
 }
