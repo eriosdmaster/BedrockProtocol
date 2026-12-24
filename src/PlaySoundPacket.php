@@ -70,6 +70,16 @@ class PlaySoundPacket extends DataPacket implements ClientboundPacket{
 		return $result;
 	}
 
+	public static function readPayload(ByteBufferReader $in) : self{
+		$packet = new self;
+		$packet->decodePayload($in);
+		return $packet;
+	}
+
+	public function writePayload(ByteBufferWriter $out) : void{
+		$this->encodePayload($out);
+	}
+
 	protected function decodePayload(ByteBufferReader $in) : void{
 		$this->soundName = CommonTypes::getString($in);
 		$blockPosition = CommonTypes::getBlockPosition($in);
