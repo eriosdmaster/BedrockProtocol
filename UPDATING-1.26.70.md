@@ -36,3 +36,7 @@ It preserves the upstream package name and PHP namespaces.
   official protocol schemas and reproducible vanilla packet captures.
 
 Do not treat the protocol metadata update as proof of complete wire compatibility.
+
+- Updated `CommandRequestPacket` to use signed-int32 `CurrentCmdVersion` and command-origin numeric IDs/ActorUniqueID serialization.
+- Added protocol enum types for `BuildPlatform`, `CurrentCmdVersion`, `MolangVersion`, creative categories, disconnect reasons, editor packs, SCTP recovery, audio playback and cursor dragging.
+- Added matchmaking/stonecutter/audio/passenger packet serializers and protocol metadata regression coverage.
