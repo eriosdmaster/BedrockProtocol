@@ -16,6 +16,13 @@ use pocketmine\network\mcpe\protocol\VirtualContainerClosePacket;
 use pocketmine\network\mcpe\protocol\VirtualContainerOpenPacket;
 use pocketmine\network\mcpe\protocol\ChatPacket;
 use pocketmine\network\mcpe\protocol\ClientboundPlayAudioContentPacket;
+use pocketmine\network\mcpe\protocol\ClientboundMatchmakingStatePacket;
+use pocketmine\network\mcpe\protocol\ServerboundStonecutterSetRecipePacket;
+use pocketmine\network\mcpe\protocol\ClientboundStonecutterSetRecipePacket;
+use pocketmine\network\mcpe\protocol\ServerboundMatchmakingCancelPacket;
+use pocketmine\network\mcpe\protocol\SetPassengerOfBlockPacket;
+use pocketmine\network\mcpe\protocol\ServerboundCursorItemDragPacket;
+use pocketmine\network\mcpe\protocol\ServerboundRegisterAudioContentPacket;
 use pocketmine\network\mcpe\protocol\types\InputMode;
 use pocketmine\network\mcpe\protocol\types\PlayerAction;
 use pocketmine\network\mcpe\protocol\types\PlayerAuthInputFlags;
@@ -29,7 +36,14 @@ final class Bedrock12670ProtocolTest extends TestCase{
 		self::assertSame(2259, ProtocolInfo::CURRENT_PROTOCOL);
 		self::assertSame('v26.70', ProtocolInfo::MINECRAFT_VERSION);
 		self::assertSame('1.26.70', ProtocolInfo::MINECRAFT_VERSION_NETWORK);
+		self::assertSame(0x161, ProtocolInfo::CLIENTBOUND_MATCHMAKING_STATE_PACKET);
+		self::assertSame(0x162, ProtocolInfo::SERVERBOUND_STONECUTTER_SET_RECIPE_PACKET);
+		self::assertSame(0x163, ProtocolInfo::CLIENTBOUND_STONECUTTER_SET_RECIPE_PACKET);
+		self::assertSame(0x164, ProtocolInfo::SERVERBOUND_MATCHMAKING_CANCEL_PACKET);
+		self::assertSame(0x165, ProtocolInfo::SET_PASSENGER_OF_BLOCK_PACKET);
+		self::assertSame(0x166, ProtocolInfo::SERVERBOUND_CURSOR_ITEM_DRAG_PACKET);
 		self::assertSame(0x167, ProtocolInfo::CLIENTBOUND_PLAY_AUDIO_CONTENT_PACKET);
+		self::assertSame(0x168, ProtocolInfo::SERVERBOUND_REGISTER_AUDIO_CONTENT_PACKET);
 		self::assertSame(0x169, ProtocolInfo::CHAT_PACKET);
 		self::assertSame(0x16a, ProtocolInfo::SERVERBOUND_REQUEST_ONLINE_MUSIC_PLAYBACK_PACKET);
 		self::assertSame(0x16b, ProtocolInfo::CLIENTBOUND_ONLINE_MUSIC_PLAYBACK_RESPONSE_PACKET);
@@ -63,7 +77,14 @@ final class Bedrock12670ProtocolTest extends TestCase{
 
 	public function testImplementedPacketsAreRegistered() : void{
 		$pool = PacketPool::getInstance();
+		self::assertInstanceOf(ClientboundMatchmakingStatePacket::class, $pool->getPacketById(0x161));
+		self::assertInstanceOf(ServerboundStonecutterSetRecipePacket::class, $pool->getPacketById(0x162));
+		self::assertInstanceOf(ClientboundStonecutterSetRecipePacket::class, $pool->getPacketById(0x163));
+		self::assertInstanceOf(ServerboundMatchmakingCancelPacket::class, $pool->getPacketById(0x164));
+		self::assertInstanceOf(SetPassengerOfBlockPacket::class, $pool->getPacketById(0x165));
+		self::assertInstanceOf(ServerboundCursorItemDragPacket::class, $pool->getPacketById(0x166));
 		self::assertInstanceOf(ClientboundPlayAudioContentPacket::class, $pool->getPacketById(0x167));
+		self::assertInstanceOf(ServerboundRegisterAudioContentPacket::class, $pool->getPacketById(0x168));
 		self::assertInstanceOf(ServerboundRequestOnlineMusicPlaybackPacket::class, $pool->getPacketById(0x16a));
 		self::assertInstanceOf(ClientboundOnlineMusicPlaybackResponsePacket::class, $pool->getPacketById(0x16b));
 		self::assertInstanceOf(ClientboundMusicPlaybackFailurePacket::class, $pool->getPacketById(0x16d));
