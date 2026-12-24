@@ -42,5 +42,3 @@ Do not treat the protocol metadata update as proof of complete wire compatibilit
 - Added matchmaking/stonecutter/audio/passenger packet serializers and protocol metadata regression coverage.
 
 The `bedrock-1.26.70` branch now has an automatic PHP-CS-Fixer pass; the next CI run validates the formatted sources across the supported PHP 8.1–8.4 matrix.
-
-Temporary CI validation trigger; do not merge.
