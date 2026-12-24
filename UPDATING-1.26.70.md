@@ -18,12 +18,19 @@ It preserves the upstream package name and PHP namespaces.
 - Added initial metadata and PacketPool regression tests.
 - Updated `ResourcePackStackPacket` to serialize the 1-byte `Editor Pack Types` bit field (Core=1, Annotation=2), replacing the legacy boolean; unknown bits are rejected.
 - Updated `CommandBlockUpdatePacket` with the required `Last Output Is Raw Message` boolean in both decode and encode paths.
+- Added the eight intermediate 1.26.60 packets (IDs 353–360): matchmaking state/cancel, stonecutter recipe selection, passenger-of-block, cursor drag, audio playback and audio registration.
+- Added `PassengerOfBlockArguments` and wired it into AddActor, AddPlayer and SetPassengerOfBlock.
+- Added 1.26.60/1.26.70 enum and field updates for BuildPlatform, GameMode, Animate hand/swing source, swap-offhand input, GamePadAndMouse input, disc-press crafting and container identifiers.
+- Updated command origin serialization from a string to the protocol uint8 enum (0–15).
+- Added string attribute values and migrated the DDUI datastore update/change/removal serializers.
+- Updated TextPacket queue, PlaySound, Transfer, StartGame managed-chat join information, CommandOutputMessage and StructureBlockUpdate serializers.
+- Added a PHP syntax/Composer validation workflow and packet/enum regression assertions.
 
 ## Still required before claiming full 1.26.70 support
 
-- Implement remaining changed serializers,
+- Implement remaining changed serializers from both the 1.26.60 and 1.26.70 specifications,
   including all schema-defined helper structures and enums.
-- Migrate every packet serializer changed by the 1.26.70 protocol specification.
+- Migrate every packet serializer changed since the 1.26.30 base, including the remaining 1.26.40–1.26.60 and 1.26.70 changes.
 - Update shared serializer types, enum values and packet-specific structures.
 - Generate create methods and run PHPUnit, PHPStan and binary round-trip tests against
   official protocol schemas and reproducible vanilla packet captures.
