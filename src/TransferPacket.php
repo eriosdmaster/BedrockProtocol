@@ -33,7 +33,7 @@ class TransferPacket extends DataPacket implements ClientboundPacket{
 	/**
 	 * @generate-create-func
 	 */
-	public static function create(string $address, int $port, bool $reloadWorld, ?TransferPlayerUIOptions $transferPlayerUIOptions = null, ?GatheringJoinInfo $gatheringJoinInfo = null) : self{
+	public static function create(string $address, int $port, bool $reloadWorld, ?GatheringJoinInfo $gatheringJoinInfo = null, ?TransferPlayerUIOptions $transferPlayerUIOptions = null) : self{
 		$result = new self;
 		$result->address = $address;
 		$result->port = $port;
