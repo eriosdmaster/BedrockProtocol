@@ -21,7 +21,7 @@ use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 
 final class AttributeValueString extends AttributeValue{
 	public const ID = AttributeValueType::STRING;
-	public const OPERATION_OVERRIDE = 0;
+	public const OPERATION_OVERRIDE = StringAttributeOperation::OVERRIDE;
 
 	public function __construct(
 		private string $value,
