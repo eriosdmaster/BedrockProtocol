@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace phpunit;
 
+use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 use pocketmine\network\mcpe\protocol\PacketPool;
 use pocketmine\network\mcpe\protocol\ProtocolInfo;
@@ -35,7 +36,7 @@ final class Bedrock12670ProtocolTest extends TestCase{
 		$packet = NetworkSettingsPacket::create(256, NetworkSettingsPacket::COMPRESS_EVERYTHING, false, 0, 0.0);
 		self::assertSame(NetworkSettingsPacket::SCTP_RECOVERY_PROFILE_DEFAULT, $packet->getSctpRecoveryProfile());
 
-		$this->expectException(\\InvalidArgumentException::class);
+		$this->expectException(InvalidArgumentException::class);
 		NetworkSettingsPacket::create(256, NetworkSettingsPacket::COMPRESS_EVERYTHING, false, 0, 0.0, 3);
 	}
 
