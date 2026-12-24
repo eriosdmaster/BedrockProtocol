@@ -17,11 +17,12 @@ namespace pocketmine\network\mcpe\protocol;
 use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
+use pocketmine\network\mcpe\protocol\types\CursorItemDragState;
 
 final class ServerboundCursorItemDragPacket extends DataPacket implements ServerboundPacket{
 	public const NETWORK_ID = ProtocolInfo::SERVERBOUND_CURSOR_ITEM_DRAG_PACKET;
-	public const STATE_START = 0;
-	public const STATE_STOP = 1;
+	public const STATE_START = CursorItemDragState::START;
+	public const STATE_STOP = CursorItemDragState::STOP;
 	public int $state;
 
 	public static function create(int $state) : self{
