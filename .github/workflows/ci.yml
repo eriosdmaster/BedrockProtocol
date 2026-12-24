@@ -2,6 +2,9 @@ name: CI
 
 on: [push, pull_request, workflow_dispatch]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,7 +21,6 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           ini-values: xdebug.max_nesting_level=3000
-          extensions: encoding-pmmp/ext-encoding@1.0.0
 
       - name: Load Composer package cache
         uses: actions/cache@v4
@@ -27,8 +29,10 @@ jobs:
           key: "php-${{ matrix.php }}-composer-${{ hashFiles('**/composer.json') }}"
           restore-keys: "php-${{ matrix.php }}-composer-"
 
-      - name: Install dependencies
-        run: composer install --prefer-dist --no-interaction
+      - name: Install encoding polyfill and dependencies
+        run: |
+          composer update pocketmine/ext-encoding-polyfill --with-dependencies --no-interaction
+          composer install --prefer-dist --no-interaction
 
       - name: Run PHPStan
         run: ./vendor/bin/phpstan analyze --no-progress
@@ -50,7 +54,6 @@ jobs:
           php-version: 8.2
           ini-values: xdebug.max_nesting_level=3000
           tools: php-cs-fixer:3
-          extensions: encoding-pmmp/ext-encoding@1.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -70,6 +73,33 @@ jobs:
           php-cs-fixer fix
           git diff
           git diff --quiet #to set the exit code
+
+  update-lock:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/bedrock-1.26.70'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bedrock-1.26.70
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+          tools: composer:v2
+      - name: Update development lock
+        run: composer update pocketmine/ext-encoding-polyfill --with-dependencies --no-interaction
+      - name: Commit updated lock
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add composer.lock
+          if git diff --cached --quiet; then
+            echo "Lock file is already current."
+          else
+            git commit -m "Update CI polyfill lock [ci skip]"
+            git push
+          fi
 
   codestyle:
     runs-on: ubuntu-latest
