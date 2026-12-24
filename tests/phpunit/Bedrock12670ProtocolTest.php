@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace phpunit;
 
-use PHPUnit\\Framework\\TestCase;
-use pocketmine\\network\\mcpe\\protocol\\PacketPool;
-use pocketmine\\network\\mcpe\\protocol\\ProtocolInfo;
-use pocketmine\\network\\mcpe\\protocol\\ServerboundRequestOnlineMusicPlaybackPacket;
-use pocketmine\\network\\mcpe\\protocol\\PlayerToggleArmorVisibilityRequestPacket;
-use pocketmine\\network\\mcpe\\protocol\\VirtualContainerClosePacket;
+use PHPUnit\Framework\TestCase;
+use pocketmine\network\mcpe\protocol\PacketPool;
+use pocketmine\network\mcpe\protocol\ProtocolInfo;
+use pocketmine\network\mcpe\protocol\ServerboundRequestOnlineMusicPlaybackPacket;
+use pocketmine\network\mcpe\protocol\PlayerToggleArmorVisibilityRequestPacket;
+use pocketmine\network\mcpe\protocol\VirtualContainerClosePacket;
 
 final class Bedrock12670ProtocolTest extends TestCase{
 
