@@ -17,6 +17,7 @@ namespace pocketmine\network\mcpe\protocol;
 use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
+use pocketmine\network\mcpe\protocol\PacketDecodeException;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 use pocketmine\network\mcpe\protocol\types\MatchmakingStateOptions;
 
@@ -27,6 +28,9 @@ final class ClientboundMatchmakingStatePacket extends DataPacket implements Clie
 	public ?MatchmakingStateOptions $options = null;
 
 	public static function create(int $state, string $destinationName, ?MatchmakingStateOptions $options = null) : self{
+		if($state < 0 || $state > 8){
+			throw new \\InvalidArgumentException("Invalid matchmaking state: $state");
+		}
 		$result = new self;
 		$result->state = $state;
 		$result->destinationName = $destinationName;
@@ -36,6 +40,9 @@ final class ClientboundMatchmakingStatePacket extends DataPacket implements Clie
 
 	protected function decodePayload(ByteBufferReader $in) : void{
 		$this->state = Byte::readUnsigned($in);
+		if($this->state > 8){
+			throw new PacketDecodeException("Invalid matchmaking state: " . $this->state);
+		}
 		$this->destinationName = CommonTypes::getString($in);
 		$this->options = CommonTypes::readOptional($in, MatchmakingStateOptions::read(...));
 	}
