@@ -20,7 +20,9 @@ final class GameMode{
 		//NOOP
 	}
 
+	public const UNDEFINED = -1;
 	public const SURVIVAL = 0;
+	public const WORLD_DEFAULT = 0;
 	public const CREATIVE = 1;
 	public const ADVENTURE = 2;
 	public const SURVIVAL_VIEWER = 3;
