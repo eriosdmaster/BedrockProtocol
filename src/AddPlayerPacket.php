@@ -20,7 +20,7 @@ use pmmp\encoding\LE;
 use pmmp\encoding\VarInt;
 use pocketmine\math\Vector3;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
-use pocketmine\network\mcpe\protocol\types\DeviceOS;
+use pocketmine\network\mcpe\protocol\types\BuildPlatform;
 use pocketmine\network\mcpe\protocol\types\PassengerOfBlockArguments;
 use pocketmine\network\mcpe\protocol\types\entity\EntityLink;
 use pocketmine\network\mcpe\protocol\types\entity\MetadataProperty;
@@ -55,7 +55,7 @@ class AddPlayerPacket extends DataPacket implements ClientboundPacket{
 	/** @var EntityLink[] */
 	public array $links = [];
 	public string $deviceId = ""; //TODO: fill player's device ID (???)
-	public int $buildPlatform = DeviceOS::UNKNOWN;
+	public int $buildPlatform = BuildPlatform::UNKNOWN;
 	public ?PassengerOfBlockArguments $passengerBlockData = null;
 
 	/**
