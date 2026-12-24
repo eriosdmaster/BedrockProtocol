@@ -21,5 +21,7 @@ final class ServerboundMatchmakingCancelPacket extends DataPacket implements Ser
 	public const NETWORK_ID = ProtocolInfo::SERVERBOUND_MATCHMAKING_CANCEL_PACKET;
 	protected function decodePayload(ByteBufferReader $in) : void{}
 	protected function encodePayload(ByteBufferWriter $out) : void{}
-	public function handle(PacketHandlerInterface $handler) : bool{ return false; }
+	public function handle(PacketHandlerInterface $handler) : bool{
+		return method_exists($handler, "handleServerboundMatchmakingCancel") ? (bool) call_user_func([$handler, "handleServerboundMatchmakingCancel"], $this) : false;
+	}
 }
