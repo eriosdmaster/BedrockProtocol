@@ -64,8 +64,10 @@ jobs:
           key: "php-${{ matrix.php }}-composer-${{ hashFiles('**/composer.json') }}"
           restore-keys: "php-${{ matrix.php }}-composer-"
 
-      - name: Install dependencies
-        run: composer install --prefer-dist --no-interaction
+      - name: Install encoding polyfill and dependencies
+        run: |
+          composer update pocketmine/ext-encoding-polyfill --with-dependencies --no-interaction
+          composer install --prefer-dist --no-interaction
 
       - name: Verify ::create() methods are up to date
         run: |
