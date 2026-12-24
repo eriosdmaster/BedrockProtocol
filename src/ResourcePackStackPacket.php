@@ -20,16 +20,17 @@ use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\VarInt;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 use pocketmine\network\mcpe\protocol\types\Experiments;
+use pocketmine\network\mcpe\protocol\types\EditorPackType;
 use pocketmine\network\mcpe\protocol\types\resourcepacks\ResourcePackStackEntry;
 use function count;
 
 class ResourcePackStackPacket extends DataPacket implements ClientboundPacket{
 	public const NETWORK_ID = ProtocolInfo::RESOURCE_PACK_STACK_PACKET;
 
-	public const EDITOR_PACK_TYPE_NONE = 0;
-	public const EDITOR_PACK_TYPE_CORE = 1;
-	public const EDITOR_PACK_TYPE_ANNOTATION = 2;
-	public const EDITOR_PACK_TYPE_ALL = self::EDITOR_PACK_TYPE_CORE | self::EDITOR_PACK_TYPE_ANNOTATION;
+	public const EDITOR_PACK_TYPE_NONE = EditorPackType::NONE;
+	public const EDITOR_PACK_TYPE_CORE = EditorPackType::CORE;
+	public const EDITOR_PACK_TYPE_ANNOTATION = EditorPackType::ANNOTATION;
+	public const EDITOR_PACK_TYPE_ALL = EditorPackType::ALL;
 
 	/** @var ResourcePackStackEntry[] */
 	public array $resourcePackStack = [];
