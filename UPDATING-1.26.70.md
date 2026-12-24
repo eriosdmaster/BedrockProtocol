@@ -16,6 +16,8 @@ It preserves the upstream package name and PHP namespaces.
   - VirtualContainerOpenPacket (0x16E)
   - VirtualContainerClosePacket (0x16F)
 - Added initial metadata and PacketPool regression tests.
+- Updated `ResourcePackStackPacket` to serialize the 1-byte `Editor Pack Types` bit field (Core=1, Annotation=2), replacing the legacy boolean; unknown bits are rejected.
+- Updated `CommandBlockUpdatePacket` with the required `Last Output Is Raw Message` boolean in both decode and encode paths.
 
 ## Still required before claiming full 1.26.70 support
 
