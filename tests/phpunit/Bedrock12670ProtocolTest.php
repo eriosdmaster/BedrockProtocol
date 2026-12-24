@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+namespace phpunit;
+
+use PHPUnit\\Framework\\TestCase;
+use pocketmine\\network\\mcpe\\protocol\\PacketPool;
+use pocketmine\\network\\mcpe\\protocol\\ProtocolInfo;
+use pocketmine\\network\\mcpe\\protocol\\ServerboundRequestOnlineMusicPlaybackPacket;
+use pocketmine\\network\\mcpe\\protocol\\PlayerToggleArmorVisibilityRequestPacket;
+use pocketmine\\network\\mcpe\\protocol\\VirtualContainerClosePacket;
+
+final class Bedrock12670ProtocolTest extends TestCase{
+
+	public function testProtocolMetadata() : void{
+		self::assertSame(2259, ProtocolInfo::CURRENT_PROTOCOL);
+		self::assertSame('v26.70', ProtocolInfo::MINECRAFT_VERSION);
+		self::assertSame('1.26.70', ProtocolInfo::MINECRAFT_VERSION_NETWORK);
+		self::assertSame(0x169, ProtocolInfo::CHAT_PACKET);
+		self::assertSame(0x16a, ProtocolInfo::SERVERBOUND_REQUEST_ONLINE_MUSIC_PLAYBACK_PACKET);
+		self::assertSame(0x16b, ProtocolInfo::CLIENTBOUND_ONLINE_MUSIC_PLAYBACK_RESPONSE_PACKET);
+		self::assertSame(0x16c, ProtocolInfo::PLAYER_TOGGLE_ARMOR_VISIBILITY_REQUEST_PACKET);
+		self::assertSame(0x16d, ProtocolInfo::CLIENTBOUND_MUSIC_PLAYBACK_FAILURE_PACKET);
+		self::assertSame(0x16e, ProtocolInfo::VIRTUAL_CONTAINER_OPEN_PACKET);
+		self::assertSame(0x16f, ProtocolInfo::VIRTUAL_CONTAINER_CLOSE_PACKET);
+	}
+
+	public function testRemovedVolumeEntityPacketsAreNotRegistered() : void{
+		self::assertNull(PacketPool::getInstance()->getPacketById(0xa6));
+		self::assertNull(PacketPool::getInstance()->getPacketById(0xa7));
+	}
+
+	public function testImplementedPacketsAreRegistered() : void{
+		$pool = PacketPool::getInstance();
+		self::assertInstanceOf(ServerboundRequestOnlineMusicPlaybackPacket::class, $pool->getPacketById(0x16a));
+		self::assertInstanceOf(PlayerToggleArmorVisibilityRequestPacket::class, $pool->getPacketById(0x16c));
+		self::assertInstanceOf(VirtualContainerClosePacket::class, $pool->getPacketById(0x16f));
+	}
+}
