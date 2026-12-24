@@ -40,3 +40,5 @@ $batchPayload = $stream->getData();
 This library is a little rough around the edges, since it's only ever been intended for PocketMine-MP usage. It's only recently that this mess has been separated from the core to allow it to be used by other things.
 This means that API changes might be in order, and your feedback would be nice to drive them.
 If you want to improve BedrockProtocol, please open issues with suggestions, or better, make pull requests.
+
+Temporary validation of the 1.26.70 packet serializers and PHP test matrix.
