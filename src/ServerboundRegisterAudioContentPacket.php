@@ -28,7 +28,7 @@ final class ServerboundRegisterAudioContentPacket extends DataPacket implements 
 	/** @param AudioContentRegistrationEntry[] $registrations */
 	public static function create(array $registrations) : self{
 		if(count($registrations) > 64){
-			throw new \\InvalidArgumentException("At most 64 audio content registrations are allowed");
+			throw new \InvalidArgumentException("At most 64 audio content registrations are allowed");
 		}
 		$result = new self;
 		$result->registrations = $registrations;
