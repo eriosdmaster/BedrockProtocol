@@ -40,3 +40,5 @@ Do not treat the protocol metadata update as proof of complete wire compatibilit
 - Updated `CommandRequestPacket` to use signed-int32 `CurrentCmdVersion` and command-origin numeric IDs/ActorUniqueID serialization.
 - Added protocol enum types for `BuildPlatform`, `CurrentCmdVersion`, `MolangVersion`, creative categories, disconnect reasons, editor packs, SCTP recovery, audio playback and cursor dragging.
 - Added matchmaking/stonecutter/audio/passenger packet serializers and protocol metadata regression coverage.
+
+The `bedrock-1.26.70` branch now has an automatic PHP-CS-Fixer pass; the next CI run validates the formatted sources across the supported PHP 8.1–8.4 matrix.
