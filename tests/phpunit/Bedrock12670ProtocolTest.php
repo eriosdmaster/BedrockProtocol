@@ -15,6 +15,12 @@ use pocketmine\network\mcpe\protocol\PlayerToggleArmorVisibilityRequestPacket;
 use pocketmine\network\mcpe\protocol\VirtualContainerClosePacket;
 use pocketmine\network\mcpe\protocol\VirtualContainerOpenPacket;
 use pocketmine\network\mcpe\protocol\ChatPacket;
+use pocketmine\network\mcpe\protocol\ClientboundPlayAudioContentPacket;
+use pocketmine\network\mcpe\protocol\types\InputMode;
+use pocketmine\network\mcpe\protocol\types\PlayerAction;
+use pocketmine\network\mcpe\protocol\types\PlayerAuthInputFlags;
+use pocketmine\network\mcpe\protocol\types\inventory\ContainerUIIds;
+use pocketmine\network\mcpe\protocol\types\inventory\stackrequest\ItemStackRequestActionType;
 use pocketmine\network\mcpe\protocol\NetworkSettingsPacket;
 
 final class Bedrock12670ProtocolTest extends TestCase{
@@ -23,6 +29,7 @@ final class Bedrock12670ProtocolTest extends TestCase{
 		self::assertSame(2259, ProtocolInfo::CURRENT_PROTOCOL);
 		self::assertSame('v26.70', ProtocolInfo::MINECRAFT_VERSION);
 		self::assertSame('1.26.70', ProtocolInfo::MINECRAFT_VERSION_NETWORK);
+		self::assertSame(0x167, ProtocolInfo::CLIENTBOUND_PLAY_AUDIO_CONTENT_PACKET);
 		self::assertSame(0x169, ProtocolInfo::CHAT_PACKET);
 		self::assertSame(0x16a, ProtocolInfo::SERVERBOUND_REQUEST_ONLINE_MUSIC_PLAYBACK_PACKET);
 		self::assertSame(0x16b, ProtocolInfo::CLIENTBOUND_ONLINE_MUSIC_PLAYBACK_RESPONSE_PACKET);
@@ -40,6 +47,15 @@ final class Bedrock12670ProtocolTest extends TestCase{
 		NetworkSettingsPacket::create(256, NetworkSettingsPacket::COMPRESS_EVERYTHING, false, 0, 0.0, 3);
 	}
 
+	public function testProtocol2259SupportingEnums() : void{
+		self::assertSame(5, InputMode::GAME_PAD_AND_MOUSE);
+		self::assertSame(38, PlayerAction::SWAP_OFFHAND);
+		self::assertSame(65, PlayerAuthInputFlags::SWAP_OFFHAND);
+		self::assertSame(66, PlayerAuthInputFlags::NUMBER_OF_FLAGS);
+		self::assertSame(18, ItemStackRequestActionType::CRAFTING_DISC_PRESS);
+		self::assertSame(71, ContainerUIIds::VIRTUAL);
+	}
+
 	public function testRemovedVolumeEntityPacketsAreNotRegistered() : void{
 		self::assertNull(PacketPool::getInstance()->getPacketById(0xa6));
 		self::assertNull(PacketPool::getInstance()->getPacketById(0xa7));
@@ -47,6 +63,7 @@ final class Bedrock12670ProtocolTest extends TestCase{
 
 	public function testImplementedPacketsAreRegistered() : void{
 		$pool = PacketPool::getInstance();
+		self::assertInstanceOf(ClientboundPlayAudioContentPacket::class, $pool->getPacketById(0x167));
 		self::assertInstanceOf(ServerboundRequestOnlineMusicPlaybackPacket::class, $pool->getPacketById(0x16a));
 		self::assertInstanceOf(ClientboundOnlineMusicPlaybackResponsePacket::class, $pool->getPacketById(0x16b));
 		self::assertInstanceOf(ClientboundMusicPlaybackFailurePacket::class, $pool->getPacketById(0x16d));
