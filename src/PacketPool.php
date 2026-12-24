@@ -184,8 +184,6 @@ class PacketPool{
 		$this->registerPacket(new ItemRegistryPacket());
 		$this->registerPacket(new ClientboundDebugRendererPacket());
 		$this->registerPacket(new SyncActorPropertyPacket());
-		$this->registerPacket(new AddVolumeEntityPacket());
-		$this->registerPacket(new RemoveVolumeEntityPacket());
 		$this->registerPacket(new SimulationTypePacket());
 		$this->registerPacket(new NpcDialoguePacket());
 		$this->registerPacket(new EduUriResourcePacket());
@@ -264,6 +262,9 @@ class PacketPool{
 		$this->registerPacket(new ClientboundUpdateSoundDataPacket());
 		$this->registerPacket(new SendPartyDestinationCookiePacket());
 		$this->registerPacket(new PartyDestinationCookieResponsePacket());
+		$this->registerPacket(new ServerboundRequestOnlineMusicPlaybackPacket());
+		$this->registerPacket(new PlayerToggleArmorVisibilityRequestPacket());
+		$this->registerPacket(new VirtualContainerClosePacket());
 	}
 
 	public function registerPacket(Packet $packet) : void{
