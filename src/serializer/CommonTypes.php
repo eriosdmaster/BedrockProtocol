@@ -670,7 +670,7 @@ final class CommonTypes{
 			CommandOriginData::ORIGIN_GAME_DIRECTOR_ENTITY_SERVER => CommandOriginData::ORIGIN_GAME_DIRECTOR_ENTITY_SERVER_ID,
 			CommandOriginData::ORIGIN_SCRIPTING => CommandOriginData::ORIGIN_SCRIPTING_ID,
 			CommandOriginData::ORIGIN_EXECUTE_CONTEXT => CommandOriginData::ORIGIN_EXECUTE_CONTEXT_ID,
-			default => throw new \\InvalidArgumentException("Unknown command origin type: " . $data->type)
+			default => throw new \InvalidArgumentException("Unknown command origin type: " . $data->type)
 		};
 		Byte::writeUnsigned($out, $typeId);
 		self::putUUID($out, $data->uuid);
