@@ -84,6 +84,11 @@ final class ContainerUIIds{
 	public const SMITHING_TABLE_TEMPLATE = 61;
 	public const CRAFTER = 62;
 	public const DYNAMIC = 63;
+	public const DISC_PRESS_BLOCK = 67;
+	public const DISC_PRESS_DYE = 68;
+	public const DISC_PRESS_DISC = 69;
+	public const DISC_PRESS_RESULT_PREVIEW = 70;
+	public const VIRTUAL = 71;
 	public const RECIPE_FOOD_CONTAINER = 64;
 	public const RECIPE_BLOCKS_CONTAINER = 65;
 	public const RECIPE_FURNACE_ITEMS_CONTAINER = 66;
