@@ -54,8 +54,7 @@ final class ClientboundPlayAudioContentPacket extends DataPacket implements Clie
 	}
 
 	public function handle(PacketHandlerInterface $handler) : bool{
-		return method_exists($handler, "handleClientboundPlayAudioContent")
-			? $handler->handleClientboundPlayAudioContent($this)
-			: false;
+		// The legacy PocketMine handler interface has no dedicated audio-content callback yet.
+		return false;
 	}
 }
