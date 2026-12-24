@@ -18,13 +18,14 @@ use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
+use pocketmine\network\mcpe\protocol\types\AudioContentPlaybackType;
 
 final class ClientboundPlayAudioContentPacket extends DataPacket implements ClientboundPacket{
 	public const NETWORK_ID = ProtocolInfo::CLIENTBOUND_PLAY_AUDIO_CONTENT_PACKET;
 
-	public const PLAYBACK_TYPE_MUSIC = 0;
-	public const PLAYBACK_TYPE_SOUND = 1;
-	public const PLAYBACK_TYPE_CONCURRENT_MUSIC = 2;
+	public const PLAYBACK_TYPE_MUSIC = AudioContentPlaybackType::MUSIC;
+	public const PLAYBACK_TYPE_SOUND = AudioContentPlaybackType::SOUND;
+	public const PLAYBACK_TYPE_CONCURRENT_MUSIC = AudioContentPlaybackType::CONCURRENT_MUSIC;
 
 	public string $sharedMetadata;
 	public string $playbackContent;
