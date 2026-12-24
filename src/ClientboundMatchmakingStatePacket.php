@@ -29,7 +29,7 @@ final class ClientboundMatchmakingStatePacket extends DataPacket implements Clie
 
 	public static function create(int $state, string $destinationName, ?MatchmakingStateOptions $options = null) : self{
 		if($state < 0 || $state > 8){
-			throw new \\InvalidArgumentException("Invalid matchmaking state: $state");
+			throw new \InvalidArgumentException("Invalid matchmaking state: $state");
 		}
 		$result = new self;
 		$result->state = $state;
