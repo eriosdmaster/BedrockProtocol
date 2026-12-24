@@ -29,7 +29,12 @@ class PlaySoundPacket extends DataPacket implements ClientboundPacket{
 	public float $z;
 	public float $volume;
 	public float $pitch;
+	public int $loopCount = 0;
+	public bool $bypassListenerRangeCheck = false;
 	public ?int $serverSoundHandle = null;
+	public ?float $playbackPositionSeconds = null;
+	public ?float $startDelaySeconds = null;
+	public ?int $entityToAttachToRuntimeId = null;
 
 	/**
 	 * @generate-create-func
@@ -51,6 +56,11 @@ class PlaySoundPacket extends DataPacket implements ClientboundPacket{
 		$result->volume = $volume;
 		$result->pitch = $pitch;
 		$result->serverSoundHandle = $serverSoundHandle;
+		$result->loopCount = $loopCount;
+		$result->bypassListenerRangeCheck = $bypassListenerRangeCheck;
+		$result->playbackPositionSeconds = $playbackPositionSeconds;
+		$result->startDelaySeconds = $startDelaySeconds;
+		$result->entityToAttachToRuntimeId = $entityToAttachToRuntimeId;
 		return $result;
 	}
 
@@ -62,7 +72,12 @@ class PlaySoundPacket extends DataPacket implements ClientboundPacket{
 		$this->z = $blockPosition->getZ() / 8;
 		$this->volume = LE::readFloat($in);
 		$this->pitch = LE::readFloat($in);
+		$this->loopCount = VarInt::readSignedInt($in);
+		$this->bypassListenerRangeCheck = CommonTypes::getBool($in);
 		$this->serverSoundHandle = CommonTypes::readOptional($in, LE::readUnsignedLong(...));
+		$this->playbackPositionSeconds = CommonTypes::readOptional($in, LE::readFloat(...));
+		$this->startDelaySeconds = CommonTypes::readOptional($in, LE::readFloat(...));
+		$this->entityToAttachToRuntimeId = CommonTypes::readOptional($in, CommonTypes::getActorRuntimeId(...));
 	}
 
 	protected function encodePayload(ByteBufferWriter $out) : void{
@@ -70,7 +85,12 @@ class PlaySoundPacket extends DataPacket implements ClientboundPacket{
 		CommonTypes::putBlockPosition($out, new BlockPosition((int) ($this->x * 8), (int) ($this->y * 8), (int) ($this->z * 8)));
 		LE::writeFloat($out, $this->volume);
 		LE::writeFloat($out, $this->pitch);
+		VarInt::writeSignedInt($out, $this->loopCount);
+		CommonTypes::putBool($out, $this->bypassListenerRangeCheck);
 		CommonTypes::writeOptional($out, $this->serverSoundHandle, LE::writeUnsignedLong(...));
+		CommonTypes::writeOptional($out, $this->playbackPositionSeconds, LE::writeFloat(...));
+		CommonTypes::writeOptional($out, $this->startDelaySeconds, LE::writeFloat(...));
+		CommonTypes::writeOptional($out, $this->entityToAttachToRuntimeId, CommonTypes::putActorRuntimeId(...));
 	}
 
 	public function handle(PacketHandlerInterface $handler) : bool{
