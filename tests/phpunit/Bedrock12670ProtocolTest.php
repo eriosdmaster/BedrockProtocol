@@ -8,6 +8,8 @@ use PHPUnit\Framework\TestCase;
 use pocketmine\network\mcpe\protocol\PacketPool;
 use pocketmine\network\mcpe\protocol\ProtocolInfo;
 use pocketmine\network\mcpe\protocol\ServerboundRequestOnlineMusicPlaybackPacket;
+use pocketmine\network\mcpe\protocol\ClientboundOnlineMusicPlaybackResponsePacket;
+use pocketmine\network\mcpe\protocol\ClientboundMusicPlaybackFailurePacket;
 use pocketmine\network\mcpe\protocol\PlayerToggleArmorVisibilityRequestPacket;
 use pocketmine\network\mcpe\protocol\VirtualContainerClosePacket;
 
@@ -34,6 +36,8 @@ final class Bedrock12670ProtocolTest extends TestCase{
 	public function testImplementedPacketsAreRegistered() : void{
 		$pool = PacketPool::getInstance();
 		self::assertInstanceOf(ServerboundRequestOnlineMusicPlaybackPacket::class, $pool->getPacketById(0x16a));
+		self::assertInstanceOf(ClientboundOnlineMusicPlaybackResponsePacket::class, $pool->getPacketById(0x16b));
+		self::assertInstanceOf(ClientboundMusicPlaybackFailurePacket::class, $pool->getPacketById(0x16d));
 		self::assertInstanceOf(PlayerToggleArmorVisibilityRequestPacket::class, $pool->getPacketById(0x16c));
 		self::assertInstanceOf(VirtualContainerClosePacket::class, $pool->getPacketById(0x16f));
 	}
