@@ -49,6 +49,7 @@ class AddActorPacket extends DataPacket implements ClientboundPacket{
 	public PropertySyncData $syncedProperties;
 	/** @var EntityLink[] */
 	public array $links = [];
+	public ?PassengerOfBlockArguments $passengerBlockData = null;
 
 	/**
 	 * @generate-create-func
@@ -71,6 +72,7 @@ class AddActorPacket extends DataPacket implements ClientboundPacket{
 		array $metadata,
 		PropertySyncData $syncedProperties,
 		array $links,
+		?PassengerOfBlockArguments $passengerBlockData = null,
 	) : self{
 		$result = new self;
 		$result->actorUniqueId = $actorUniqueId;
@@ -86,6 +88,7 @@ class AddActorPacket extends DataPacket implements ClientboundPacket{
 		$result->metadata = $metadata;
 		$result->syncedProperties = $syncedProperties;
 		$result->links = $links;
+		$result->passengerBlockData = $passengerBlockData;
 		return $result;
 	}
 
@@ -116,6 +119,7 @@ class AddActorPacket extends DataPacket implements ClientboundPacket{
 		for($i = 0; $i < $linkCount; ++$i){
 			$this->links[] = CommonTypes::getEntityLink($in);
 		}
+		$this->passengerBlockData = CommonTypes::readOptional($in, PassengerOfBlockArguments::read(...));
 	}
 
 	protected function encodePayload(ByteBufferWriter $out) : void{
@@ -144,6 +148,7 @@ class AddActorPacket extends DataPacket implements ClientboundPacket{
 		foreach($this->links as $link){
 			CommonTypes::putEntityLink($out, $link);
 		}
+		CommonTypes::writeOptional($out, $this->passengerBlockData, fn(ByteBufferWriter $out, PassengerOfBlockArguments $data) => $data->write($out));
 	}
 
 	public function handle(PacketHandlerInterface $handler) : bool{
