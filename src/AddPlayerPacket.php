@@ -21,6 +21,7 @@ use pmmp\encoding\VarInt;
 use pocketmine\math\Vector3;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 use pocketmine\network\mcpe\protocol\types\DeviceOS;
+use pocketmine\network\mcpe\protocol\types\PassengerOfBlockArguments;
 use pocketmine\network\mcpe\protocol\types\entity\EntityLink;
 use pocketmine\network\mcpe\protocol\types\entity\MetadataProperty;
 use pocketmine\network\mcpe\protocol\types\entity\PropertySyncData;
@@ -55,6 +56,7 @@ class AddPlayerPacket extends DataPacket implements ClientboundPacket{
 	public array $links = [];
 	public string $deviceId = ""; //TODO: fill player's device ID (???)
 	public int $buildPlatform = DeviceOS::UNKNOWN;
+	public ?PassengerOfBlockArguments $passengerBlockData = null;
 
 	/**
 	 * @generate-create-func
@@ -80,6 +82,7 @@ class AddPlayerPacket extends DataPacket implements ClientboundPacket{
 		array $links,
 		string $deviceId,
 		int $buildPlatform,
+		?PassengerOfBlockArguments $passengerBlockData = null,
 	) : self{
 		$result = new self;
 		$result->uuid = $uuid;
@@ -99,6 +102,7 @@ class AddPlayerPacket extends DataPacket implements ClientboundPacket{
 		$result->links = $links;
 		$result->deviceId = $deviceId;
 		$result->buildPlatform = $buildPlatform;
+		$result->passengerBlockData = $passengerBlockData;
 		return $result;
 	}
 
@@ -125,6 +129,7 @@ class AddPlayerPacket extends DataPacket implements ClientboundPacket{
 			$this->links[$i] = CommonTypes::getEntityLink($in);
 		}
 
+		$this->passengerBlockData = CommonTypes::readOptional($in, PassengerOfBlockArguments::read(...));
 		$this->deviceId = CommonTypes::getString($in);
 		$this->buildPlatform = LE::readSignedInt($in);
 	}
@@ -151,6 +156,7 @@ class AddPlayerPacket extends DataPacket implements ClientboundPacket{
 			CommonTypes::putEntityLink($out, $link);
 		}
 
+		CommonTypes::writeOptional($out, $this->passengerBlockData, fn(ByteBufferWriter $out, PassengerOfBlockArguments $data) => $data->write($out));
 		CommonTypes::putString($out, $this->deviceId);
 		LE::writeSignedInt($out, $this->buildPlatform);
 	}
