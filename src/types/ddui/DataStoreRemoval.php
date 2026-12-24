@@ -19,29 +19,21 @@ use pmmp\encoding\ByteBufferWriter;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 use pocketmine\network\mcpe\protocol\types\GetTypeIdFromConstTrait;
 
-/**
- * @see ClientboundDataStorePacket
- */
+/** @see ClientboundDataStorePacket */
 final class DataStoreRemoval implements DataStoreOperation{
 	use GetTypeIdFromConstTrait;
 
 	public const ID = DataStoreOperationType::REMOVAL;
 
-	public function __construct(
-		private string $name,
-	){}
+	public function __construct(private string $variableName){}
 
-	public function getName() : string{ return $this->name; }
+	public function getVariableName() : string{ return $this->variableName; }
 
 	public static function read(ByteBufferReader $in) : self{
-		$name = CommonTypes::getString($in);
-
-		return new self(
-			$name,
-		);
+		return new self(CommonTypes::getString($in));
 	}
 
 	public function write(ByteBufferWriter $out) : void{
-		CommonTypes::putString($out, $this->name);
+		CommonTypes::putString($out, $this->variableName);
 	}
 }
