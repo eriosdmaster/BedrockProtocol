@@ -17,6 +17,7 @@ namespace phpunit;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 use pocketmine\network\mcpe\protocol\ChatPacket;
+use pocketmine\network\mcpe\protocol\CommandBlockUpdatePacket;
 use pocketmine\network\mcpe\protocol\ClientboundMatchmakingStatePacket;
 use pocketmine\network\mcpe\protocol\ClientboundMusicPlaybackFailurePacket;
 use pocketmine\network\mcpe\protocol\ClientboundOnlineMusicPlaybackResponsePacket;
@@ -26,6 +27,7 @@ use pocketmine\network\mcpe\protocol\NetworkSettingsPacket;
 use pocketmine\network\mcpe\protocol\PacketPool;
 use pocketmine\network\mcpe\protocol\PlayerToggleArmorVisibilityRequestPacket;
 use pocketmine\network\mcpe\protocol\ProtocolInfo;
+use pocketmine\network\mcpe\protocol\ResourcePackStackPacket;
 use pocketmine\network\mcpe\protocol\ServerboundCursorItemDragPacket;
 use pocketmine\network\mcpe\protocol\ServerboundMatchmakingCancelPacket;
 use pocketmine\network\mcpe\protocol\ServerboundRegisterAudioContentPacket;
@@ -37,6 +39,7 @@ use pocketmine\network\mcpe\protocol\types\BuildPlatform;
 use pocketmine\network\mcpe\protocol\types\command\CurrentCmdVersion as CommandCurrentCmdVersion;
 use pocketmine\network\mcpe\protocol\types\DisconnectFailReason;
 use pocketmine\network\mcpe\protocol\types\EditorPackType;
+use pocketmine\network\mcpe\protocol\types\Experiments;
 use pocketmine\network\mcpe\protocol\types\GameMode;
 use pocketmine\network\mcpe\protocol\types\InputMode;
 use pocketmine\network\mcpe\protocol\types\inventory\ContainerType;
@@ -106,6 +109,19 @@ final class Bedrock12670ProtocolTest extends TestCase{
 		self::assertSame(39, ContainerType::VIRTUAL_CONTAINER);
 		self::assertSame(5, CreativeItemCategory::ITEM_COMMAND_ONLY);
 		self::assertSame(6, CreativeItemCategory::UNDEFINED);
+	}
+
+	public function testEditorPackTypeFlagsAndCommandBlockRawOutputField() : void{
+		self::assertSame(0, ResourcePackStackPacket::EDITOR_PACK_TYPE_NONE);
+		self::assertSame(1, ResourcePackStackPacket::EDITOR_PACK_TYPE_CORE);
+		self::assertSame(2, ResourcePackStackPacket::EDITOR_PACK_TYPE_ANNOTATION);
+		self::assertSame(3, ResourcePackStackPacket::EDITOR_PACK_TYPE_ALL);
+
+		$packet = new CommandBlockUpdatePacket();
+		self::assertFalse($packet->lastOutputIsRawMessage);
+
+		$this->expectException(InvalidArgumentException::class);
+		ResourcePackStackPacket::create([], false, ProtocolInfo::MINECRAFT_VERSION_NETWORK, new Experiments([], false), 4);
 	}
 
 	public function testRemovedVolumeEntityPacketsAreNotRegistered() : void{
