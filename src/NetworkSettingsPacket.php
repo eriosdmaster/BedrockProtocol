@@ -37,17 +37,26 @@ class NetworkSettingsPacket extends DataPacket implements ClientboundPacket{
 	private bool $enableClientThrottling;
 	private int $clientThrottleThreshold;
 	private float $clientThrottleScalar;
+	private int $sctpRecoveryProfile = 0;
+
+	public const SCTP_RECOVERY_PROFILE_DEFAULT = 0;
+	public const SCTP_RECOVERY_PROFILE_FAST = 1;
+	public const SCTP_RECOVERY_PROFILE_BALANCED = 2;
 
 	/**
 	 * @generate-create-func
 	 */
-	public static function create(int $compressionThreshold, int $compressionAlgorithm, bool $enableClientThrottling, int $clientThrottleThreshold, float $clientThrottleScalar) : self{
+	public static function create(int $compressionThreshold, int $compressionAlgorithm, bool $enableClientThrottling, int $clientThrottleThreshold, float $clientThrottleScalar, int $sctpRecoveryProfile = self::SCTP_RECOVERY_PROFILE_DEFAULT) : self{
+		if(!in_array($sctpRecoveryProfile, [self::SCTP_RECOVERY_PROFILE_DEFAULT, self::SCTP_RECOVERY_PROFILE_FAST, self::SCTP_RECOVERY_PROFILE_BALANCED], true)){
+			throw new \\InvalidArgumentException("Invalid SCTP recovery profile: $sctpRecoveryProfile");
+		}
 		$result = new self;
 		$result->compressionThreshold = $compressionThreshold;
 		$result->compressionAlgorithm = $compressionAlgorithm;
 		$result->enableClientThrottling = $enableClientThrottling;
 		$result->clientThrottleThreshold = $clientThrottleThreshold;
 		$result->clientThrottleScalar = $clientThrottleScalar;
+		$result->sctpRecoveryProfile = $sctpRecoveryProfile;
 		return $result;
 	}
 
@@ -70,12 +79,15 @@ class NetworkSettingsPacket extends DataPacket implements ClientboundPacket{
 
 	public function getClientThrottleScalar() : float{ return $this->clientThrottleScalar; }
 
+	public function getSctpRecoveryProfile() : int{ return $this->sctpRecoveryProfile; }
+
 	protected function decodePayload(ByteBufferReader $in) : void{
 		$this->compressionThreshold = LE::readUnsignedShort($in);
 		$this->compressionAlgorithm = LE::readUnsignedShort($in);
 		$this->enableClientThrottling = CommonTypes::getBool($in);
 		$this->clientThrottleThreshold = Byte::readUnsigned($in);
 		$this->clientThrottleScalar = LE::readFloat($in);
+		$this->sctpRecoveryProfile = Byte::readUnsigned($in);
 	}
 
 	protected function encodePayload(ByteBufferWriter $out) : void{
@@ -84,6 +96,7 @@ class NetworkSettingsPacket extends DataPacket implements ClientboundPacket{
 		CommonTypes::putBool($out, $this->enableClientThrottling);
 		Byte::writeUnsigned($out, $this->clientThrottleThreshold);
 		LE::writeFloat($out, $this->clientThrottleScalar);
+		Byte::writeUnsigned($out, $this->sctpRecoveryProfile);
 	}
 
 	public function handle(PacketHandlerInterface $handler) : bool{
