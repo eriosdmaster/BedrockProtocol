@@ -19,7 +19,15 @@ final class ActorEvent{
 		//NOOP
 	}
 
+	public const NONE = 0;
 	public const JUMP = 1;
+	public const HURT = 2;
+	public const DEATH = 3;
+	public const START_ATTACKING = 4;
+	public const STOP_ATTACKING = 5;
+	public const TAMING_FAILED = 6;
+	public const TAMING_SUCCEEDED = 7;
+	public const SHAKE_WETNESS = 8;
 	public const HURT_ANIMATION = 2;
 	public const DEATH_ANIMATION = 3;
 	public const ARM_SWING = 4;
@@ -28,7 +36,8 @@ final class ActorEvent{
 	public const TAME_SUCCESS = 7;
 	public const SHAKE_WET = 8;
 	public const USE_ITEM = 9;
-	public const EAT_GRASS_ANIMATION = 10;
+	public const EAT_GRASS = 10;
+	public const EAT_GRASS_ANIMATION = self::EAT_GRASS;
 	public const FISH_HOOK_BUBBLE = 11;
 	public const FISH_HOOK_POSITION = 12;
 	public const FISH_HOOK_HOOK = 13;
@@ -59,25 +68,38 @@ final class ActorEvent{
 	public const DUST_PARTICLES = 38; //not sure what this is
 	public const ARROW_SHAKE = 39;
 
-	public const EATING_ITEM = 57;
+	public const FEED = 57;
+	public const EATING_ITEM = self::FEED;
 
-	public const BABY_ANIMAL_FEED = 60; //green particles, like bonemeal on crops
-	public const DEATH_SMOKE_CLOUD = 61;
-	public const COMPLETE_TRADE = 62;
-	public const REMOVE_LEASH = 63; //data 1 = cut leash
+	public const BABY_AGE = 60;
+	public const BABY_ANIMAL_FEED = self::BABY_AGE; //green particles, like bonemeal on crops
+	public const INSTANT_DEATH = 61;
+	public const DEATH_SMOKE_CLOUD = self::INSTANT_DEATH;
+	public const NOTIFY_TRADE = 62;
+	public const COMPLETE_TRADE = self::NOTIFY_TRADE;
+	public const LEASH_DESTROYED = 63;
+	public const REMOVE_LEASH = self::LEASH_DESTROYED; //data 1 = cut leash
 	public const CARAVAN_UPDATED = 64;
-	public const CONSUME_TOTEM = 65;
+	public const TALISMAN_ACTIVATE = 65;
+	public const CONSUME_TOTEM = self::TALISMAN_ACTIVATE;
 	public const DEPRECATED_UPDATE_STRUCTURE_FEATURE = 66; //mojang...
-	public const ENTITY_SPAWN = 67; //used for MinecraftEventing stuff, not needed
-	public const DRAGON_PUKE = 68; //they call this puke particles
-	public const ITEM_ENTITY_MERGE = 69;
-	public const START_SWIM = 70;
+	public const PLAYER_SPAWNED_MOB = 67;
+	public const ENTITY_SPAWN = self::PLAYER_SPAWNED_MOB; //used for MinecraftEventing stuff, not needed
+	public const PUKE = 68;
+	public const DRAGON_PUKE = self::PUKE; //they call this puke particles
+	public const UPDATE_STACK_SIZE = 69;
+	public const ITEM_ENTITY_MERGE = self::UPDATE_STACK_SIZE;
+	public const START_SWIMMING = 70;
+	public const START_SWIM = self::START_SWIMMING;
 	public const BALLOON_POP = 71;
 	public const TREASURE_HUNT = 72;
-	public const AGENT_SUMMON = 73;
-	public const CHARGED_ITEM = 74;
+	public const SUMMON_AGENT = 73;
+	public const AGENT_SUMMON = self::SUMMON_AGENT;
+	public const FINISHED_CHARGING_ITEM = 74;
+	public const CHARGED_ITEM = self::FINISHED_CHARGING_ITEM;
 	public const FALL = 75;
-	public const GROW_UP = 76;
+	public const ACTOR_GROW_UP = 76;
+	public const GROW_UP = self::ACTOR_GROW_UP;
 	public const VIBRATION_DETECTED = 77;
 	public const DRINK_MILK = 78;
 	public const SHAKE_WETNESS_STOP = 79;
