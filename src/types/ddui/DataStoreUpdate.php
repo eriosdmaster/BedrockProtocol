@@ -27,68 +27,37 @@ use pocketmine\network\mcpe\protocol\types\ddui\update\DoubleDataStoreUpdateValu
 use pocketmine\network\mcpe\protocol\types\ddui\update\StringDataStoreUpdateValue;
 use pocketmine\network\mcpe\protocol\types\GetTypeIdFromConstTrait;
 
-/**
- * @see ServerboundDataStorePacket
- * @see ClientboundDataStorePacket
- */
 final class DataStoreUpdate implements DataStoreOperation{
 	use GetTypeIdFromConstTrait;
 
 	public const ID = DataStoreOperationType::UPDATE;
 
 	public function __construct(
-		private string $name,
-		private string $property,
-		private string $path,
+		private string $variableName,
 		private DataStoreUpdateValue $data,
-		private int $updateCount,
-		private int $pathUpdateCount,
+		private int $updateCount
 	){}
 
-	public function getName() : string{ return $this->name; }
-
-	public function getProperty() : string{ return $this->property; }
-
-	public function getPath() : string{ return $this->path; }
-
+	public function getVariableName() : string{ return $this->variableName; }
 	public function getData() : DataStoreUpdateValue{ return $this->data; }
-
 	public function getUpdateCount() : int{ return $this->updateCount; }
 
-	public function getPathUpdateCount() : int{ return $this->pathUpdateCount; }
-
 	public static function read(ByteBufferReader $in) : self{
-		$name = CommonTypes::getString($in);
-		$property = CommonTypes::getString($in);
-		$path = CommonTypes::getString($in);
-
+		$variableName = CommonTypes::getString($in);
 		$data = match(VarInt::readUnsignedInt($in)){
 			DataStoreUpdateValueType::DOUBLE => DoubleDataStoreUpdateValue::read($in),
 			DataStoreUpdateValueType::BOOL => BoolDataStoreUpdateValue::read($in),
 			DataStoreUpdateValueType::STRING => StringDataStoreUpdateValue::read($in),
-			default => throw new PacketDecodeException("Unknown DataStoreValueType"),
+			default => throw new PacketDecodeException("Unknown DataStoreUpdateValueType")
 		};
-
 		$updateCount = LE::readUnsignedInt($in);
-		$pathUpdateCount = LE::readUnsignedInt($in);
-
-		return new self(
-			$name,
-			$property,
-			$path,
-			$data,
-			$updateCount,
-			$pathUpdateCount,
-		);
+		return new self($variableName, $data, $updateCount);
 	}
 
 	public function write(ByteBufferWriter $out) : void{
-		CommonTypes::putString($out, $this->name);
-		CommonTypes::putString($out, $this->property);
-		CommonTypes::putString($out, $this->path);
+		CommonTypes::putString($out, $this->variableName);
 		VarInt::writeUnsignedInt($out, $this->data->getTypeId());
 		$this->data->write($out);
 		LE::writeUnsignedInt($out, $this->updateCount);
-		LE::writeUnsignedInt($out, $this->pathUpdateCount);
 	}
 }
