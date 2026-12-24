@@ -10,13 +10,14 @@ It preserves the upstream package name and PHP namespaces.
 - Added packet implementations and pool registration for:
   - ServerboundRequestOnlineMusicPlaybackPacket (0x16A)
   - PlayerToggleArmorVisibilityRequestPacket (0x16C)
+  - ClientboundOnlineMusicPlaybackResponsePacket (0x16B)
+  - ClientboundMusicPlaybackFailurePacket (0x16D)
   - VirtualContainerClosePacket (0x16F)
 - Added initial metadata and PacketPool regression tests.
 
 ## Still required before claiming full 1.26.70 support
 
-- Implement ChatPacket (0x169), ClientboundOnlineMusicPlaybackResponsePacket (0x16B),
-  ClientboundMusicPlaybackFailurePacket (0x16D), and VirtualContainerOpenPacket (0x16E),
+- Implement ChatPacket (0x169) and VirtualContainerOpenPacket (0x16E),
   including all schema-defined helper structures and enums.
 - Migrate every packet serializer changed by the 1.26.70 protocol specification.
 - Update shared serializer types, enum values and packet-specific structures.
