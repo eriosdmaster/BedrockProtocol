@@ -17,6 +17,7 @@ namespace pocketmine\network\mcpe\protocol;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
+use pmmp\encoding\VarInt;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 use pocketmine\network\mcpe\protocol\types\BlockPosition;
 
@@ -47,6 +48,11 @@ class PlaySoundPacket extends DataPacket implements ClientboundPacket{
 		float $volume,
 		float $pitch,
 		?int $serverSoundHandle,
+		int $loopCount = 0,
+		bool $bypassListenerRangeCheck = false,
+		?float $playbackPositionSeconds = null,
+		?float $startDelaySeconds = null,
+		?int $entityToAttachToRuntimeId = null,
 	) : self{
 		$result = new self;
 		$result->soundName = $soundName;
