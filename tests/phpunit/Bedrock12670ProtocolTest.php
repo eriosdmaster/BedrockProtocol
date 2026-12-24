@@ -13,6 +13,7 @@ use pocketmine\network\mcpe\protocol\ClientboundMusicPlaybackFailurePacket;
 use pocketmine\network\mcpe\protocol\PlayerToggleArmorVisibilityRequestPacket;
 use pocketmine\network\mcpe\protocol\VirtualContainerClosePacket;
 use pocketmine\network\mcpe\protocol\VirtualContainerOpenPacket;
+use pocketmine\network\mcpe\protocol\ChatPacket;
 
 final class Bedrock12670ProtocolTest extends TestCase{
 
@@ -40,6 +41,7 @@ final class Bedrock12670ProtocolTest extends TestCase{
 		self::assertInstanceOf(ClientboundOnlineMusicPlaybackResponsePacket::class, $pool->getPacketById(0x16b));
 		self::assertInstanceOf(ClientboundMusicPlaybackFailurePacket::class, $pool->getPacketById(0x16d));
 		self::assertInstanceOf(PlayerToggleArmorVisibilityRequestPacket::class, $pool->getPacketById(0x16c));
+		self::assertInstanceOf(ChatPacket::class, $pool->getPacketById(0x169));
 		self::assertInstanceOf(VirtualContainerOpenPacket::class, $pool->getPacketById(0x16e));
 		self::assertInstanceOf(VirtualContainerClosePacket::class, $pool->getPacketById(0x16f));
 	}
