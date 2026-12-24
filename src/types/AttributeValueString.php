@@ -25,19 +25,19 @@ final class AttributeValueString extends AttributeValue{
 
 	public function __construct(
 		private string $value,
-		private int $operation = self::OPERATION_OVERRIDE
+		private ?int $operation = null
 	){}
 
 	public function getTypeId() : int{ return self::ID; }
 	public function getValue() : string{ return $this->value; }
-	public function getOperation() : int{ return $this->operation; }
+	public function getOperation() : ?int{ return $this->operation; }
 
 	public static function read(ByteBufferReader $in) : self{
-		return new self(CommonTypes::getString($in), LE::readSignedInt($in));
+		return new self(CommonTypes::getString($in), CommonTypes::readOptional($in, LE::readSignedInt(...)));
 	}
 
 	public function write(ByteBufferWriter $out) : void{
 		CommonTypes::putString($out, $this->value);
-		LE::writeSignedInt($out, $this->operation);
+		CommonTypes::writeOptional($out, $this->operation, LE::writeSignedInt(...));
 	}
 }
