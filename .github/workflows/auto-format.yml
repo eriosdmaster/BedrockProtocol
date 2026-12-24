@@ -1,0 +1,36 @@
+name: Format protocol PHP sources
+
+on:
+  push:
+    branches:
+      - bedrock-1.26.70
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bedrock-1.26.70
+      - name: Set up PHP and PHP-CS-Fixer
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+          tools: php-cs-fixer:3
+      - name: Apply repository PHP style
+        run: php-cs-fixer fix
+      - name: Commit formatting changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src tests
+          if git diff --cached --quiet; then
+            echo "PHP sources already match repository style."
+          else
+            git commit -m "Apply BedrockProtocol PHP coding style"
+            git push
+          fi
