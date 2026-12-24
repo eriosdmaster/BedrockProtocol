@@ -23,23 +23,26 @@ use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 class AnimatePacket extends DataPacket implements ClientboundPacket, ServerboundPacket{
 	public const NETWORK_ID = ProtocolInfo::ANIMATE_PACKET;
 
+	public const ACTION_NO_ACTION = 0;
 	public const ACTION_SWING_ARM = 1;
-
-	public const ACTION_STOP_SLEEP = 3;
+	public const ACTION_WAKE_UP = 3;
+	public const ACTION_STOP_SLEEP = self::ACTION_WAKE_UP;
 	public const ACTION_CRITICAL_HIT = 4;
 	public const ACTION_MAGICAL_CRITICAL_HIT = 5;
 
 	public int $action;
 	public int $actorRuntimeId;
 	public float $data = 0.0;
-	public ?string $swingSource = null;
+	public ?int $swingSource = null;
+	public ?int $hand = null;
 
-	public static function create(int $actorRuntimeId, int $action, float $data = 0.0, ?string $swingSource = null) : self{
+	public static function create(int $actorRuntimeId, int $action, float $data = 0.0, ?int $swingSource = null, ?int $hand = null) : self{
 		$result = new self;
 		$result->actorRuntimeId = $actorRuntimeId;
 		$result->action = $action;
 		$result->data = $data;
 		$result->swingSource = $swingSource;
+		$result->hand = $hand;
 		return $result;
 	}
 
@@ -47,14 +50,16 @@ class AnimatePacket extends DataPacket implements ClientboundPacket, Serverbound
 		$this->action = Byte::readUnsigned($in);
 		$this->actorRuntimeId = CommonTypes::getActorRuntimeId($in);
 		$this->data = LE::readFloat($in);
-		$this->swingSource = CommonTypes::readOptional($in, CommonTypes::getString(...));
+		$this->swingSource = CommonTypes::readOptional($in, Byte::readUnsigned(...));
+		$this->hand = CommonTypes::readOptional($in, Byte::readUnsigned(...));
 	}
 
 	protected function encodePayload(ByteBufferWriter $out) : void{
 		Byte::writeUnsigned($out, $this->action);
 		CommonTypes::putActorRuntimeId($out, $this->actorRuntimeId);
 		LE::writeFloat($out, $this->data);
-		CommonTypes::writeOptional($out, $this->swingSource, CommonTypes::putString(...));
+		CommonTypes::writeOptional($out, $this->swingSource, Byte::writeUnsigned(...));
+		CommonTypes::writeOptional($out, $this->hand, Byte::writeUnsigned(...));
 	}
 
 	public function handle(PacketHandlerInterface $handler) : bool{
