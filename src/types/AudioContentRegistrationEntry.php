@@ -27,7 +27,7 @@ final class AudioContentRegistrationEntry{
 		public string $playbackContent
 	){
 		if($audioContentId === "" || strlen($audioContentId) > 36){
-			throw new \\InvalidArgumentException("Audio content ID must contain between 1 and 36 bytes");
+			throw new \InvalidArgumentException("Audio content ID must contain between 1 and 36 bytes");
 		}
 	}
 
