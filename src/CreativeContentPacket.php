@@ -24,10 +24,13 @@ use function count;
 class CreativeContentPacket extends DataPacket implements ClientboundPacket{
 	public const NETWORK_ID = ProtocolInfo::CREATIVE_CONTENT_PACKET;
 
+	public const CATEGORY_ALL = 0;
 	public const CATEGORY_CONSTRUCTION = 1;
 	public const CATEGORY_NATURE = 2;
 	public const CATEGORY_EQUIPMENT = 3;
 	public const CATEGORY_ITEMS = 4;
+	public const CATEGORY_ITEM_COMMAND_ONLY = 5;
+	public const CATEGORY_UNDEFINED = 6;
 
 	/** @var CreativeGroupEntry[] */
 	private array $groups;
