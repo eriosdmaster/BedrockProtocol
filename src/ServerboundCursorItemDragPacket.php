@@ -41,5 +41,7 @@ final class ServerboundCursorItemDragPacket extends DataPacket implements Server
 	}
 
 	protected function encodePayload(ByteBufferWriter $out) : void{ Byte::writeUnsigned($out, $this->state); }
-	public function handle(PacketHandlerInterface $handler) : bool{ return false; }
+	public function handle(PacketHandlerInterface $handler) : bool{
+		return method_exists($handler, "handleServerboundCursorItemDrag") ? (bool) call_user_func([$handler, "handleServerboundCursorItemDrag"], $this) : false;
+	}
 }
