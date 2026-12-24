@@ -22,6 +22,16 @@ use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 class DisconnectPacket extends DataPacket implements ClientboundPacket, ServerboundPacket{
 	public const NETWORK_ID = ProtocolInfo::DISCONNECT_PACKET;
 
+	public const REASON_SESSION_RUNTIME_ERROR = 151;
+	public const REASON_SESSION_INVALID_RESPONSE = 152;
+	public const REASON_SESSION_NETWORK_ERROR = 153;
+	public const REASON_SESSION_SERVICE_ERROR = 154;
+	public const REASON_SESSION_SERVICE_UNAVAILABLE = 155;
+	public const REASON_SESSION_THROTTLED = 156;
+	public const REASON_SESSION_REQUEST_REJECTED = 157;
+	public const REASON_SESSION_UNKNOWN_ERROR = 158;
+	public const REASON_BROKEN_DATA = 159;
+
 	public int $reason; //TODO: add constants / enum
 	public ?string $message;
 	public ?string $filteredMessage;
