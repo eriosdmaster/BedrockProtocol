@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace pocketmine\network\mcpe\protocol;
 
+use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
@@ -21,16 +22,16 @@ use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 final class ClientboundPlayAudioContentPacket extends DataPacket implements ClientboundPacket{
 	public const NETWORK_ID = ProtocolInfo::CLIENTBOUND_PLAY_AUDIO_CONTENT_PACKET;
 
-	public const PLAYBACK_TYPE_MUSIC = "Music";
-	public const PLAYBACK_TYPE_SOUND = "Sound";
-	public const PLAYBACK_TYPE_CONCURRENT_MUSIC = "ConcurrentMusic";
+	public const PLAYBACK_TYPE_MUSIC = 0;
+	public const PLAYBACK_TYPE_SOUND = 1;
+	public const PLAYBACK_TYPE_CONCURRENT_MUSIC = 2;
 
 	public string $sharedMetadata;
 	public string $playbackContent;
-	public string $playbackType;
+	public int $playbackType;
 	public PlaySoundPacket $playSound;
 
-	public static function create(string $sharedMetadata, string $playbackContent, string $playbackType, PlaySoundPacket $playSound) : self{
+	public static function create(string $sharedMetadata, string $playbackContent, int $playbackType, PlaySoundPacket $playSound) : self{
 		$result = new self;
 		$result->sharedMetadata = $sharedMetadata;
 		$result->playbackContent = $playbackContent;
@@ -42,14 +43,14 @@ final class ClientboundPlayAudioContentPacket extends DataPacket implements Clie
 	protected function decodePayload(ByteBufferReader $in) : void{
 		$this->sharedMetadata = CommonTypes::getString($in);
 		$this->playbackContent = CommonTypes::getString($in);
-		$this->playbackType = CommonTypes::getString($in);
+		$this->playbackType = Byte::readUnsigned($in);
 		$this->playSound = PlaySoundPacket::readPayload($in);
 	}
 
 	protected function encodePayload(ByteBufferWriter $out) : void{
 		CommonTypes::putString($out, $this->sharedMetadata);
 		CommonTypes::putString($out, $this->playbackContent);
-		CommonTypes::putString($out, $this->playbackType);
+		Byte::writeUnsigned($out, $this->playbackType);
 		$this->playSound->writePayload($out);
 	}
 
