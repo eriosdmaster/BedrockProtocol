@@ -25,7 +25,11 @@ final class AudioContentRegistrationEntry{
 		public string $sharedMetadata,
 		public string $serverContent,
 		public string $playbackContent
-	){}
+	){
+		if($audioContentId === "" || strlen($audioContentId) > 36){
+			throw new \\InvalidArgumentException("Audio content ID must contain between 1 and 36 bytes");
+		}
+	}
 
 	public static function read(ByteBufferReader $in) : self{
 		return new self(
