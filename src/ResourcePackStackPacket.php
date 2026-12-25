@@ -41,7 +41,6 @@ class ResourcePackStackPacket extends DataPacket implements ClientboundPacket{
 	public int $editorPackTypes = self::EDITOR_PACK_TYPE_NONE;
 
 	/**
-	 * @generate-create-func
 	 * @param ResourcePackStackEntry[] $resourcePackStack
 	 */
 	public static function create(array $resourcePackStack, bool $mustAccept, string $baseGameVersion, Experiments $experiments, int $editorPackTypes = self::EDITOR_PACK_TYPE_NONE) : self{
