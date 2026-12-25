@@ -32,7 +32,7 @@ class StructureBlockUpdatePacket extends DataPacket implements ServerboundPacket
 	/**
 	 * @generate-create-func
 	 */
-	public static function create(BlockPosition $blockPosition, StructureEditorData $structureEditorData, bool $isPowered, bool $waterlogged, bool $keepStructureVoid = false) : self{
+	public static function create(BlockPosition $blockPosition, StructureEditorData $structureEditorData, bool $isPowered, bool $waterlogged, bool $keepStructureVoid) : self{
 		$result = new self;
 		$result->blockPosition = $blockPosition;
 		$result->structureEditorData = $structureEditorData;

@@ -73,7 +73,7 @@ class AddActorPacket extends DataPacket implements ClientboundPacket{
 		array $metadata,
 		PropertySyncData $syncedProperties,
 		array $links,
-		?PassengerOfBlockArguments $passengerBlockData = null,
+		?PassengerOfBlockArguments $passengerBlockData,
 	) : self{
 		$result = new self;
 		$result->actorUniqueId = $actorUniqueId;

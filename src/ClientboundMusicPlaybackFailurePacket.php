@@ -19,7 +19,6 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\VarInt;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
-use function array_values;
 use function count;
 use function method_exists;
 use function strlen;
@@ -42,22 +41,10 @@ final class ClientboundMusicPlaybackFailurePacket extends DataPacket implements 
 
 	/**
 	 * @generate-create-func
-	 * @param array<int, array{state: int, description: string}> $failures
 	 */
 	public static function create(array $failures) : self{
-		if(count($failures) > 28){
-			throw new \InvalidArgumentException("At most 28 music playback failures are allowed");
-		}
-		foreach($failures as $failure){
-			if($failure["state"] < self::STATE_LOCAL || $failure["state"] > self::STATE_PENDING){
-				throw new \InvalidArgumentException("Invalid music playback state");
-			}
-			if(strlen($failure["description"]) > 65536){
-				throw new \InvalidArgumentException("Music playback failure description exceeds 65536 bytes");
-			}
-		}
 		$result = new self;
-		$result->failures = array_values($failures);
+		$result->failures = $failures;
 		return $result;
 	}
 

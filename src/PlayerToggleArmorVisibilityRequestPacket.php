@@ -29,7 +29,9 @@ final class PlayerToggleArmorVisibilityRequestPacket extends DataPacket implemen
 
 	private bool $hideArmor;
 
-	/** @generate-create-func */
+	/**
+	 * @generate-create-func
+	 */
 	public static function create(bool $hideArmor) : self{
 		$result = new self;
 		$result->hideArmor = $hideArmor;

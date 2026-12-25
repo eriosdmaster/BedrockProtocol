@@ -45,17 +45,10 @@ final class VirtualContainerClosePacket extends DataPacket implements Serverboun
 	private int $kind;
 	private int $cause;
 
-	/** @generate-create-func */
+	/**
+	 * @generate-create-func
+	 */
 	public static function create(int $sessionId, int $kind, int $cause) : self{
-		if($sessionId < 1){
-			throw new \InvalidArgumentException("Virtual container session ID must be positive");
-		}
-		if($kind < self::KIND_REQUEST || $kind > self::KIND_CONFIRMED){
-			throw new \InvalidArgumentException("Invalid virtual container close kind: $kind");
-		}
-		if($cause < self::CAUSE_UNKNOWN || $cause > self::CAUSE_UI_CANCELLED){
-			throw new \InvalidArgumentException("Invalid virtual container close cause: $cause");
-		}
 		$result = new self;
 		$result->sessionId = $sessionId;
 		$result->kind = $kind;

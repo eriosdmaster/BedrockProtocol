@@ -32,14 +32,10 @@ final class ServerboundRequestOnlineMusicPlaybackPacket extends DataPacket imple
 	private int $requestId;
 	private string $soundEventName;
 
-	/** @generate-create-func */
+	/**
+	 * @generate-create-func
+	 */
 	public static function create(int $requestId, string $soundEventName) : self{
-		if($requestId < 0 || $requestId > 0xffffffff){
-			throw new \InvalidArgumentException("Request ID must fit uint32");
-		}
-		if($soundEventName === "" || strlen($soundEventName) > 256){
-			throw new \InvalidArgumentException("Sound event name must contain 1-256 bytes");
-		}
 		$result = new self;
 		$result->requestId = $requestId;
 		$result->soundEventName = $soundEventName;

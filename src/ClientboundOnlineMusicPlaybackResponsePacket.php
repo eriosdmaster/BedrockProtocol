@@ -40,17 +40,10 @@ final class ClientboundOnlineMusicPlaybackResponsePacket extends DataPacket impl
 	private string $sharedMetadataJwt;
 	private string $playbackContentJwt;
 
-	/** @generate-create-func */
+	/**
+	 * @generate-create-func
+	 */
 	public static function create(int $requestId, int $state, string $sharedMetadataJwt, string $playbackContentJwt) : self{
-		if($requestId < 0 || $requestId > 0xffffffff){
-			throw new \InvalidArgumentException("Request ID must fit uint32");
-		}
-		if($state < self::STATE_LOCAL || $state > self::STATE_PENDING){
-			throw new \InvalidArgumentException("Invalid music playback state: $state");
-		}
-		if(strlen($sharedMetadataJwt) > 32768 || strlen($playbackContentJwt) > 32768){
-			throw new \InvalidArgumentException("Signed audio content exceeds 32768 bytes");
-		}
 		$result = new self;
 		$result->requestId = $requestId;
 		$result->state = $state;

@@ -33,11 +33,10 @@ final class ChatPacket extends DataPacket implements ClientboundPacket{
 	private ?string $roomId = null;
 	private ?ChatFormatting $formatting = null;
 
-	/** @generate-create-func */
-	public static function create(SignedChat $signedChat, ?string $roomId = null, ?ChatFormatting $formatting = null) : self{
-		if($roomId !== null && strlen($roomId) > 128){
-			throw new \InvalidArgumentException("Chat room ID exceeds 128 bytes");
-		}
+	/**
+	 * @generate-create-func
+	 */
+	public static function create(SignedChat $signedChat, ?string $roomId, ?ChatFormatting $formatting) : self{
 		$result = new self;
 		$result->signedChat = $signedChat;
 		$result->roomId = $roomId;

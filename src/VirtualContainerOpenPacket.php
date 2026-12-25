@@ -20,7 +20,6 @@ use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\VarInt;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 use pocketmine\network\mcpe\protocol\types\inventory\ItemStackWrapper;
-use function array_values;
 use function count;
 use function method_exists;
 use function strlen;
@@ -44,28 +43,11 @@ final class VirtualContainerOpenPacket extends DataPacket implements Clientbound
 	 * @param ItemStackWrapper[] $slots
 	 */
 	public static function create(int $containerId, int $sessionId, string $title, array $slots) : self{
-		if($containerId < 0 || $containerId > 255){
-			throw new \InvalidArgumentException("Container ID must fit uint8");
-		}
-		if($sessionId < 1){
-			throw new \InvalidArgumentException("Virtual container session ID must be positive");
-		}
-		if(strlen($title) > 256){
-			throw new \InvalidArgumentException("Virtual container title exceeds 256 bytes");
-		}
-		if(count($slots) < 1 || count($slots) > 54){
-			throw new \InvalidArgumentException("Virtual containers must contain 1-54 slots");
-		}
-		foreach($slots as $slot){
-			if(!$slot instanceof ItemStackWrapper){
-				throw new \InvalidArgumentException("Virtual container slots must be ItemStackWrapper instances");
-			}
-		}
 		$result = new self;
 		$result->containerId = $containerId;
 		$result->sessionId = $sessionId;
 		$result->title = $title;
-		$result->slots = array_values($slots);
+		$result->slots = $slots;
 		return $result;
 	}
 
