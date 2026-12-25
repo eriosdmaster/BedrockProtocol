@@ -21,7 +21,7 @@ jobs:
         with:
           php-version: "8.2"
           coverage: none
-          tools: composer:v2
+          tools: composer:v2, php-cs-fixer:3
       - name: Resolve dependencies and validate Composer metadata
         run: |
           composer update --no-interaction --prefer-dist
