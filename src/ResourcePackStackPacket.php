@@ -48,6 +48,9 @@ class ResourcePackStackPacket extends DataPacket implements ClientboundPacket{
 		if(($editorPackTypes & ~self::EDITOR_PACK_TYPE_ALL) !== 0){
 			throw new \InvalidArgumentException("Invalid editor pack type flags: $editorPackTypes");
 		}
+		if(($editorPackTypes & ~self::EDITOR_PACK_TYPE_ALL) !== 0){
+			throw new \\InvalidArgumentException("Invalid editor pack type flags: " . $editorPackTypes);
+		}
 		$result = new self;
 		$result->resourcePackStack = $resourcePackStack;
 		$result->mustAccept = $mustAccept;
