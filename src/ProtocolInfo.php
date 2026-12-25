@@ -51,6 +51,11 @@ final class ProtocolInfo{
 	public const START_GAME_PACKET = 0x0b;
 	public const ADD_PLAYER_PACKET = 0x0c;
 	public const ADD_ACTOR_PACKET = 0x0d;
+
+	/** @deprecated Removed from the 1.26.70 wire protocol; retained for source compatibility only. */
+	public const ADD_VOLUME_ENTITY_PACKET = 0xa6;
+	/** @deprecated Removed from the 1.26.70 wire protocol; retained for source compatibility only. */
+	public const REMOVE_VOLUME_ENTITY_PACKET = 0xa7;
 	public const REMOVE_ACTOR_PACKET = 0x0e;
 	public const ADD_ITEM_ACTOR_PACKET = 0x0f;
 	public const SERVER_PLAYER_POST_MOVE_POSITION_PACKET = 0x10;
