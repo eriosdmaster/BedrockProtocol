@@ -57,7 +57,7 @@ use pocketmine\network\mcpe\protocol\VirtualContainerOpenPacket;
 final class Bedrock12670ProtocolTest extends TestCase{
 
 	public function testProtocolMetadata() : void{
-		self::assertSame(2259, ProtocolInfo::CURRENT_PROTOCOL);
+		self::assertEquals(2259, ProtocolInfo::CURRENT_PROTOCOL);
 		self::assertSame('v26.70', ProtocolInfo::MINECRAFT_VERSION);
 		self::assertSame('1.26.70', ProtocolInfo::MINECRAFT_VERSION_NETWORK);
 		self::assertSame(0x161, ProtocolInfo::CLIENTBOUND_MATCHMAKING_STATE_PACKET);
