@@ -47,3 +47,5 @@ The CI workflow now resolves the official `pocketmine/ext-encoding-polyfill` dev
 
 
 The branch now regenerates and commits packet `create()` methods on pushes. CI has already passed PHPStan and PHPUnit on PHP 8.1, 8.2, 8.3 and 8.4 before the generated-method commit; a fresh full run is required after the generated files are committed.
+
+Generated `create()` methods were committed by CI at `3523930bf8c5b2d0d207493da5d94141492cf8dd`; a new full CI run is triggered against the generated source tree.
