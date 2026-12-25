@@ -41,6 +41,7 @@ final class ClientboundMusicPlaybackFailurePacket extends DataPacket implements 
 
 	/**
 	 * @generate-create-func
+	 * @param array<int, array{state: int, description: string}> $failures
 	 */
 	public static function create(array $failures) : self{
 		$result = new self;
