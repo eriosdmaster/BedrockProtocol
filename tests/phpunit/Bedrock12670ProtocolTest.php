@@ -78,7 +78,7 @@ final class Bedrock12670ProtocolTest extends TestCase{
 	}
 
 	public function testNetworkSettingsSctpRecoveryProfileDefaultsAndValidation() : void{
-		$packet = NetworkSettingsPacket::create(256, NetworkSettingsPacket::COMPRESS_EVERYTHING, false, 0, 0.0);
+		$packet = NetworkSettingsPacket::create(256, NetworkSettingsPacket::COMPRESS_EVERYTHING, false, 0, 0.0, NetworkSettingsPacket::SCTP_RECOVERY_PROFILE_DEFAULT);
 		self::assertEquals(NetworkSettingsPacket::SCTP_RECOVERY_PROFILE_DEFAULT, $packet->getSctpRecoveryProfile());
 
 		$this->expectException(InvalidArgumentException::class);
