@@ -58,64 +58,64 @@ final class Bedrock12670ProtocolTest extends TestCase{
 
 	public function testProtocolMetadata() : void{
 		self::assertEquals(2259, ProtocolInfo::CURRENT_PROTOCOL);
-		self::assertSame('v26.70', ProtocolInfo::MINECRAFT_VERSION);
-		self::assertSame('1.26.70', ProtocolInfo::MINECRAFT_VERSION_NETWORK);
-		self::assertSame(0x161, ProtocolInfo::CLIENTBOUND_MATCHMAKING_STATE_PACKET);
-		self::assertSame(0x162, ProtocolInfo::SERVERBOUND_STONECUTTER_SET_RECIPE_PACKET);
-		self::assertSame(0x163, ProtocolInfo::CLIENTBOUND_STONECUTTER_SET_RECIPE_PACKET);
-		self::assertSame(0x164, ProtocolInfo::SERVERBOUND_MATCHMAKING_CANCEL_PACKET);
-		self::assertSame(0x165, ProtocolInfo::SET_PASSENGER_OF_BLOCK_PACKET);
-		self::assertSame(0x166, ProtocolInfo::SERVERBOUND_CURSOR_ITEM_DRAG_PACKET);
-		self::assertSame(0x167, ProtocolInfo::CLIENTBOUND_PLAY_AUDIO_CONTENT_PACKET);
-		self::assertSame(0x168, ProtocolInfo::SERVERBOUND_REGISTER_AUDIO_CONTENT_PACKET);
-		self::assertSame(0x169, ProtocolInfo::CHAT_PACKET);
-		self::assertSame(0x16a, ProtocolInfo::SERVERBOUND_REQUEST_ONLINE_MUSIC_PLAYBACK_PACKET);
-		self::assertSame(0x16b, ProtocolInfo::CLIENTBOUND_ONLINE_MUSIC_PLAYBACK_RESPONSE_PACKET);
-		self::assertSame(0x16c, ProtocolInfo::PLAYER_TOGGLE_ARMOR_VISIBILITY_REQUEST_PACKET);
-		self::assertSame(0x16d, ProtocolInfo::CLIENTBOUND_MUSIC_PLAYBACK_FAILURE_PACKET);
-		self::assertSame(0x16e, ProtocolInfo::VIRTUAL_CONTAINER_OPEN_PACKET);
-		self::assertSame(0x16f, ProtocolInfo::VIRTUAL_CONTAINER_CLOSE_PACKET);
+		self::assertEquals('v26.70', ProtocolInfo::MINECRAFT_VERSION);
+		self::assertEquals('1.26.70', ProtocolInfo::MINECRAFT_VERSION_NETWORK);
+		self::assertEquals(0x161, ProtocolInfo::CLIENTBOUND_MATCHMAKING_STATE_PACKET);
+		self::assertEquals(0x162, ProtocolInfo::SERVERBOUND_STONECUTTER_SET_RECIPE_PACKET);
+		self::assertEquals(0x163, ProtocolInfo::CLIENTBOUND_STONECUTTER_SET_RECIPE_PACKET);
+		self::assertEquals(0x164, ProtocolInfo::SERVERBOUND_MATCHMAKING_CANCEL_PACKET);
+		self::assertEquals(0x165, ProtocolInfo::SET_PASSENGER_OF_BLOCK_PACKET);
+		self::assertEquals(0x166, ProtocolInfo::SERVERBOUND_CURSOR_ITEM_DRAG_PACKET);
+		self::assertEquals(0x167, ProtocolInfo::CLIENTBOUND_PLAY_AUDIO_CONTENT_PACKET);
+		self::assertEquals(0x168, ProtocolInfo::SERVERBOUND_REGISTER_AUDIO_CONTENT_PACKET);
+		self::assertEquals(0x169, ProtocolInfo::CHAT_PACKET);
+		self::assertEquals(0x16a, ProtocolInfo::SERVERBOUND_REQUEST_ONLINE_MUSIC_PLAYBACK_PACKET);
+		self::assertEquals(0x16b, ProtocolInfo::CLIENTBOUND_ONLINE_MUSIC_PLAYBACK_RESPONSE_PACKET);
+		self::assertEquals(0x16c, ProtocolInfo::PLAYER_TOGGLE_ARMOR_VISIBILITY_REQUEST_PACKET);
+		self::assertEquals(0x16d, ProtocolInfo::CLIENTBOUND_MUSIC_PLAYBACK_FAILURE_PACKET);
+		self::assertEquals(0x16e, ProtocolInfo::VIRTUAL_CONTAINER_OPEN_PACKET);
+		self::assertEquals(0x16f, ProtocolInfo::VIRTUAL_CONTAINER_CLOSE_PACKET);
 	}
 
 	public function testNetworkSettingsSctpRecoveryProfileDefaultsAndValidation() : void{
 		$packet = NetworkSettingsPacket::create(256, NetworkSettingsPacket::COMPRESS_EVERYTHING, false, 0, 0.0);
-		self::assertSame(NetworkSettingsPacket::SCTP_RECOVERY_PROFILE_DEFAULT, $packet->getSctpRecoveryProfile());
+		self::assertEquals(NetworkSettingsPacket::SCTP_RECOVERY_PROFILE_DEFAULT, $packet->getSctpRecoveryProfile());
 
 		$this->expectException(InvalidArgumentException::class);
 		NetworkSettingsPacket::create(256, NetworkSettingsPacket::COMPRESS_EVERYTHING, false, 0, 0.0, 3);
 	}
 
 	public function testProtocol2259SupportingEnums() : void{
-		self::assertSame(5, InputMode::GAME_PAD_AND_MOUSE);
-		self::assertSame(38, PlayerAction::SWAP_OFFHAND);
-		self::assertSame(65, PlayerAuthInputFlags::SWAP_OFFHAND);
-		self::assertSame(66, PlayerAuthInputFlags::NUMBER_OF_FLAGS);
-		self::assertSame(18, ItemStackRequestActionType::CRAFTING_DISC_PRESS);
-		self::assertSame(71, ContainerUIIds::VIRTUAL);
-		self::assertSame(1, BuildPlatform::GOOGLE);
-		self::assertSame(-1, GameMode::UNDEFINED);
-		self::assertSame(0, GameMode::WORLD_DEFAULT);
-		self::assertSame(13, MolangVersion::LATEST);
-		self::assertSame(14, MolangVersion::NUM_VALID_VERSIONS);
-		self::assertSame(57, CommandCurrentCmdVersion::LATEST);
-		self::assertSame(58, CommandCurrentCmdVersion::COUNT);
-		self::assertSame(150, DisconnectFailReason::SUB_CLIENT_LOGIN_NOT_BOUND);
-		self::assertSame(159, DisconnectFailReason::BROKEN_DATA);
-		self::assertSame(2, AudioContentPlaybackType::CONCURRENT_MUSIC);
-		self::assertSame(3, EditorPackType::ALL);
-		self::assertSame(2, SctpRecoveryProfile::BALANCED);
-		self::assertSame(0, StringAttributeOperation::OVERRIDE);
-		self::assertSame(38, ContainerType::DISC_PRESS);
-		self::assertSame(39, ContainerType::VIRTUAL_CONTAINER);
-		self::assertSame(5, CreativeItemCategory::ITEM_COMMAND_ONLY);
-		self::assertSame(6, CreativeItemCategory::UNDEFINED);
+		self::assertEquals(5, InputMode::GAME_PAD_AND_MOUSE);
+		self::assertEquals(38, PlayerAction::SWAP_OFFHAND);
+		self::assertEquals(65, PlayerAuthInputFlags::SWAP_OFFHAND);
+		self::assertEquals(66, PlayerAuthInputFlags::NUMBER_OF_FLAGS);
+		self::assertEquals(18, ItemStackRequestActionType::CRAFTING_DISC_PRESS);
+		self::assertEquals(71, ContainerUIIds::VIRTUAL);
+		self::assertEquals(1, BuildPlatform::GOOGLE);
+		self::assertEquals(-1, GameMode::UNDEFINED);
+		self::assertEquals(0, GameMode::WORLD_DEFAULT);
+		self::assertEquals(13, MolangVersion::LATEST);
+		self::assertEquals(14, MolangVersion::NUM_VALID_VERSIONS);
+		self::assertEquals(57, CommandCurrentCmdVersion::LATEST);
+		self::assertEquals(58, CommandCurrentCmdVersion::COUNT);
+		self::assertEquals(150, DisconnectFailReason::SUB_CLIENT_LOGIN_NOT_BOUND);
+		self::assertEquals(159, DisconnectFailReason::BROKEN_DATA);
+		self::assertEquals(2, AudioContentPlaybackType::CONCURRENT_MUSIC);
+		self::assertEquals(3, EditorPackType::ALL);
+		self::assertEquals(2, SctpRecoveryProfile::BALANCED);
+		self::assertEquals(0, StringAttributeOperation::OVERRIDE);
+		self::assertEquals(38, ContainerType::DISC_PRESS);
+		self::assertEquals(39, ContainerType::VIRTUAL_CONTAINER);
+		self::assertEquals(5, CreativeItemCategory::ITEM_COMMAND_ONLY);
+		self::assertEquals(6, CreativeItemCategory::UNDEFINED);
 	}
 
 	public function testEditorPackTypeFlagsAndCommandBlockRawOutputField() : void{
-		self::assertSame(0, ResourcePackStackPacket::EDITOR_PACK_TYPE_NONE);
-		self::assertSame(1, ResourcePackStackPacket::EDITOR_PACK_TYPE_CORE);
-		self::assertSame(2, ResourcePackStackPacket::EDITOR_PACK_TYPE_ANNOTATION);
-		self::assertSame(3, ResourcePackStackPacket::EDITOR_PACK_TYPE_ALL);
+		self::assertEquals(0, ResourcePackStackPacket::EDITOR_PACK_TYPE_NONE);
+		self::assertEquals(1, ResourcePackStackPacket::EDITOR_PACK_TYPE_CORE);
+		self::assertEquals(2, ResourcePackStackPacket::EDITOR_PACK_TYPE_ANNOTATION);
+		self::assertEquals(3, ResourcePackStackPacket::EDITOR_PACK_TYPE_ALL);
 
 		$packet = new CommandBlockUpdatePacket();
 		self::assertFalse($packet->lastOutputIsRawMessage);
