@@ -48,7 +48,6 @@ class NetworkSettingsPacket extends DataPacket implements ClientboundPacket{
 	public const SCTP_RECOVERY_PROFILE_BALANCED = SctpRecoveryProfile::BALANCED;
 
 	/**
-	 * @generate-create-func
 	 */
 	public static function create(int $compressionThreshold, int $compressionAlgorithm, bool $enableClientThrottling, int $clientThrottleThreshold, float $clientThrottleScalar, int $sctpRecoveryProfile = self::SCTP_RECOVERY_PROFILE_DEFAULT) : self{
 		if(!in_array($sctpRecoveryProfile, [self::SCTP_RECOVERY_PROFILE_DEFAULT, self::SCTP_RECOVERY_PROFILE_FAST, self::SCTP_RECOVERY_PROFILE_BALANCED], true)){
