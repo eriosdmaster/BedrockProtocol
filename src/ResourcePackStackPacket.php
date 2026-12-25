@@ -41,10 +41,12 @@ class ResourcePackStackPacket extends DataPacket implements ClientboundPacket{
 	public int $editorPackTypes = self::EDITOR_PACK_TYPE_NONE;
 
 	/**
-	 * @generate-create-func
 	 * @param ResourcePackStackEntry[] $resourcePackStack
 	 */
 	public static function create(array $resourcePackStack, bool $mustAccept, string $baseGameVersion, Experiments $experiments, int $editorPackTypes) : self{
+		if(($editorPackTypes & ~self::EDITOR_PACK_TYPE_ALL) !== 0){
+			throw new InvalidArgumentException("Invalid editor pack type flags: " . $editorPackTypes);
+		}
 		$result = new self;
 		$result->resourcePackStack = $resourcePackStack;
 		$result->mustAccept = $mustAccept;
