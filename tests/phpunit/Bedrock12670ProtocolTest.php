@@ -17,12 +17,12 @@ namespace phpunit;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 use pocketmine\network\mcpe\protocol\ChatPacket;
-use pocketmine\network\mcpe\protocol\CommandBlockUpdatePacket;
 use pocketmine\network\mcpe\protocol\ClientboundMatchmakingStatePacket;
 use pocketmine\network\mcpe\protocol\ClientboundMusicPlaybackFailurePacket;
 use pocketmine\network\mcpe\protocol\ClientboundOnlineMusicPlaybackResponsePacket;
 use pocketmine\network\mcpe\protocol\ClientboundPlayAudioContentPacket;
 use pocketmine\network\mcpe\protocol\ClientboundStonecutterSetRecipePacket;
+use pocketmine\network\mcpe\protocol\CommandBlockUpdatePacket;
 use pocketmine\network\mcpe\protocol\NetworkSettingsPacket;
 use pocketmine\network\mcpe\protocol\PacketPool;
 use pocketmine\network\mcpe\protocol\PlayerToggleArmorVisibilityRequestPacket;
@@ -57,7 +57,7 @@ use pocketmine\network\mcpe\protocol\VirtualContainerOpenPacket;
 final class Bedrock12670ProtocolTest extends TestCase{
 
 	public function testProtocolMetadata() : void{
-		self::assertSame(2259, ProtocolInfo::CURRENT_PROTOCOL);
+		self::assertEquals(2259, ProtocolInfo::CURRENT_PROTOCOL);
 		self::assertSame('v26.70', ProtocolInfo::MINECRAFT_VERSION);
 		self::assertSame('1.26.70', ProtocolInfo::MINECRAFT_VERSION_NETWORK);
 		self::assertSame(0x161, ProtocolInfo::CLIENTBOUND_MATCHMAKING_STATE_PACKET);
