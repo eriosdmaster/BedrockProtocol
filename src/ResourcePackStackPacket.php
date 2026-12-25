@@ -14,8 +14,6 @@ declare(strict_types=1);
 
 namespace pocketmine\network\mcpe\protocol;
 
-use InvalidArgumentException;
-
 use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
@@ -47,7 +45,7 @@ class ResourcePackStackPacket extends DataPacket implements ClientboundPacket{
 	 */
 	public static function create(array $resourcePackStack, bool $mustAccept, string $baseGameVersion, Experiments $experiments, int $editorPackTypes) : self{
 		if(($editorPackTypes & ~self::EDITOR_PACK_TYPE_ALL) !== 0){
-			throw new InvalidArgumentException("Invalid editor pack type flags: " . $editorPackTypes);
+			throw new \InvalidArgumentException("Invalid editor pack type flags: " . $editorPackTypes);
 		}
 		$result = new self;
 		$result->resourcePackStack = $resourcePackStack;
