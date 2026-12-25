@@ -289,7 +289,6 @@ final class CommonTypes{
 	}
 
 	/**
-	 * @throws PacketDecodeException
 	 * @throws DataDecodeException
 	 */
 	public static function getItemStackWithoutStackId(ByteBufferReader $in) : ItemStack{
