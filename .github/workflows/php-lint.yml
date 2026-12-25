@@ -9,7 +9,7 @@ on:
       - bedrock-1.26.70
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   lint:
@@ -28,11 +28,24 @@ jobs:
           composer validate --no-check-publish
       - name: Run PHPUnit tests
         run: ./vendor/bin/phpunit --bootstrap vendor/autoload.php --fail-on-warning tests/phpunit
-      - name: Verify generated create methods
+      - name: Generate create methods and apply PHP style
         run: |
           php tools/generate-create-static-methods.php
           php-cs-fixer fix
-          git diff --quiet
+      - name: Commit generated methods on the development branch
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src
+          if git diff --cached --quiet; then
+            echo "Generated methods are already current."
+          else
+            git commit -m "Generate protocol packet create methods"
+            git push
+          fi
+      - name: Verify generated methods are committed
+        run: git diff --quiet
       - name: Lint all PHP sources and tests
         shell: bash
         run: |
