@@ -66,7 +66,7 @@ jobs:
 
       - name: Install encoding polyfill and dependencies
         run: |
-          composer update pocketmine/ext-encoding-polyfill --with-dependencies --no-interaction
+          composer update --no-interaction
           composer install --prefer-dist --no-interaction
 
       - name: Verify ::create() methods are up to date
@@ -90,7 +90,7 @@ jobs:
           coverage: none
           tools: composer:v2
       - name: Update development lock
-        run: composer update pocketmine/ext-encoding-polyfill --with-dependencies --no-interaction
+        run: composer update --no-interaction
       - name: Commit updated lock
         run: |
           git config user.name "github-actions[bot]"
