@@ -398,7 +398,6 @@ final class CommonTypes{
 	 * @return MetadataProperty[]
 	 * @phpstan-return array<int, MetadataProperty>
 	 *
-	 * @throws PacketDecodeException
 	 * @throws DataDecodeException
 	 */
 	public static function getEntityMetadata(ByteBufferReader $in) : array{
@@ -568,7 +567,6 @@ final class CommonTypes{
 	 * @return GameRule[] game rule name => value
 	 * @phpstan-return array<string, GameRule>
 	 *
-	 * @throws PacketDecodeException
 	 * @throws DataDecodeException
 	 */
 	public static function getGameRules(ByteBufferReader $in, bool $isStartGame) : array{
